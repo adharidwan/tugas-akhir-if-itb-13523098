@@ -61,8 +61,8 @@ Bab I menjelaskan latar belakang, rumusan masalah, tujuan, batasan masalah, meto
 
 Bab II membahas keamanan kode hasil LLM, SAST, sistem multi-agen, perbaikan kode, dan ketahanan reviewer. Penelitian terkait dibandingkan untuk menjelaskan dasar rancangan Evidence-Based Arbiter.
 
-Bab III menguraikan analisis kebutuhan serta perancangan solusi, termasuk arsitektur gate, peran agen, kebijakan arbiter, dan skenario evaluasi.
+Bab III memaparkan analisis masalah dan gambaran solusi, termasuk kebutuhan pemeriksaan, pembagian peran agen, dan aturan keputusan arbiter.
 
-Bab IV menjelaskan implementasi sistem, konfigurasi eksperimen, hasil pengujian, serta analisis perbandingan sesuai rumusan masalah.
+Bab IV menguraikan rencana pelaksanaan Tugas Akhir dari penyusunan proposal hingga penyelesaian laporan, termasuk tahapan dan luaran pekerjaan serta rencana pengujian dan analisis hasil.
 
 Bab V menyampaikan kesimpulan berdasarkan hasil evaluasi serta saran untuk pengembangan dan penelitian berikutnya.
