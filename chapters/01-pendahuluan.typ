@@ -20,19 +20,19 @@ _Evidence-Based Arbiter_ dirancang sebagai komponen non-LLM yang menerapkan atur
 
 Guardrails juga perlu memperhatikan masukan yang dibaca reviewer. Penyerang dapat menambahkan komentar yang mengarahkan reviewer untuk mengabaikan kelemahan. Sanitizer dapat digunakan untuk menyiapkan masukan reviewer, tetapi pengaruhnya terhadap deteksi perlu diperhatikan. Thornton menemukan bahwa efek komentar adversarial tidak signifikan pada pengujian berpasangan, sedangkan penghapusan komentar dapat menurunkan deteksi pada model yang lebih lemah #cite(<bab2-34>). Karena itu, ketahanan terhadap manipulasi perlu dinilai bersama kemampuan memeriksa kode tanpa serangan.
 
-Berdasarkan kebutuhan tersebut, Tugas Akhir ini mengusulkan pengembangan _multi-agent security gate_ dengan Evidence-Based Arbiter untuk memeriksa dan memperbaiki kode hasil LLM. Fokus penelitian terletak pada pembagian peran pemeriksaan dan aturan penerimaan yang menangani bukti tidak lengkap atau bertentangan. Evaluasi membandingkan gate dengan generator tanpa gate, SAST saja, serta SAST dengan satu reviewer LLM untuk menilai manfaat pemeriksaan, perbaikan, dan biaya yang menyertainya. Evaluasi juga mencakup ketahanan terhadap manipulasi reviewer. Verifikasi keamanan dalam penelitian ini berarti pemeriksaan terhadap persyaratan dan kategori kelemahan yang ditetapkan.
+Berdasarkan kebutuhan tersebut, Tugas Akhir ini mengusulkan pengembangan _multi-agent security gate_ dengan Evidence-Based Arbiter untuk memeriksa dan memperbaiki kode hasil LLM. _Triage Agent_ menelaah temuan, _Tester Agent_ mengusulkan kasus uji, dan _Repair Agent_ memperbaiki kode. Evaluasi membandingkan gate dengan generator tanpa gate, SAST saja, serta SAST dengan _Triage Agent_ untuk menilai manfaat pemeriksaan, perbaikan, dan biaya yang menyertainya. Evaluasi juga mencakup ketahanan terhadap manipulasi masukan _Triage Agent_. Verifikasi keamanan dalam penelitian ini berarti pemeriksaan terhadap persyaratan dan kategori kelemahan yang ditetapkan.
 
 == Rumusan Masalah
 
 Berdasarkan latar belakang tersebut, Tugas Akhir ini merumuskan pertanyaan sebagai berikut.
 
 + Bagaimana merancang dan mengimplementasikan pembagian peran agen serta Evidence-Based Arbiter yang menghubungkan bukti pemeriksaan dengan keputusan penerimaan kode, termasuk ketika bukti tidak lengkap atau bertentangan?
-+ Bagaimana perbandingan ketepatan keputusan dan hasil perbaikan multi-agent security gate dengan generator tanpa gate, SAST saja, serta SAST dengan satu reviewer LLM, beserta biaya pemeriksaannya?
-+ Bagaimana pengaruh sanitizer dan aturan arbiter terhadap kemampuan deteksi serta ketahanan gate ketika reviewer menerima komentar manipulatif?
++ Bagaimana perbandingan ketepatan keputusan dan hasil perbaikan multi-agent security gate dengan generator tanpa gate, SAST saja, serta SAST dengan _Triage Agent_, beserta biaya pemeriksaannya?
++ Bagaimana pengaruh sanitizer dan aturan arbiter terhadap kemampuan deteksi serta ketahanan gate ketika _Triage Agent_ menerima komentar manipulatif?
 
 == Tujuan Tugas Akhir
 
-Tugas Akhir ini bertujuan mengembangkan multi-agent security gate dengan pembagian peran untuk memeriksa dan memperbaiki kode hasil LLM. Evidence-Based Arbiter menghubungkan bukti pemeriksaan dengan keputusan penerimaan melalui aturan yang menangani hasil tidak lengkap atau bertentangan serta mencatat dasar keputusan. Evaluasi bertujuan mengukur manfaat gate melalui perbandingan ketepatan keputusan dan hasil perbaikan terhadap generator tanpa gate, SAST saja, serta SAST dengan satu reviewer LLM, disertai pengukuran fungsi kode dan biaya pemeriksaan. Evaluasi juga menilai pengaruh sanitizer dan aturan arbiter pada kode tanpa serangan maupun kode dengan komentar manipulatif.
+Tugas Akhir ini bertujuan mengembangkan multi-agent security gate dengan pembagian peran untuk memeriksa dan memperbaiki kode hasil LLM. Evidence-Based Arbiter menghubungkan bukti pemeriksaan dengan keputusan penerimaan melalui aturan yang menangani hasil tidak lengkap atau bertentangan serta mencatat dasar keputusan. Evaluasi bertujuan mengukur manfaat gate melalui perbandingan ketepatan keputusan dan hasil perbaikan terhadap generator tanpa gate, SAST saja, serta SAST dengan _Triage Agent_, disertai pengukuran fungsi kode dan biaya pemeriksaan. Evaluasi juga menilai pengaruh sanitizer dan aturan arbiter pada kode tanpa serangan maupun kode dengan komentar manipulatif.
 
 == Batasan Masalah
 
@@ -42,7 +42,7 @@ Batasan masalah yang digunakan dalam Tugas Akhir ini adalah sebagai berikut.
 + Pengujian menggunakan fungsi atau potongan kode Python dari tugas SecurityEval dan subset Python LLMSecEval #cite(<bab2-31>) #cite(<bab2-35>). Fokus awal mencakup CWE-22, CWE-78, CWE-89, CWE-502, dan CWE-798. Contoh pola dan patch dalam knowledge store, jika digunakan, berasal dari data pengembangan yang terpisah dari data uji.
 + Analisis statis menggunakan Semgrep dan Bandit, sedangkan pengujian fungsi dan keamanan dijalankan dalam lingkungan terisolasi. Pemeriksaan wajib yang tidak dapat dijalankan dicatat sebagai tidak teruji dan menghalangi pass. Evaluasi dibatasi pada tugas yang dipilih, bukan aplikasi utuh atau lingkungan produksi.
 + Perbaikan otomatis dibatasi pada dua ronde setelah keluaran pertama. Keputusan block diarahkan untuk tinjauan manusia; pelaksanaan tinjauan tersebut berada di luar evaluasi sistem.
-+ Manipulasi reviewer dibatasi pada komentar yang mempertahankan perintah dan perilaku program. Aturan arbiter, prompt sistem, hasil alat, dan knowledge store berada di luar akses penyerang. Sanitizer menyiapkan tampilan reviewer dengan mempertahankan kode asli untuk pemindaian dan eksekusi.
++ Manipulasi masukan _Triage Agent_ dibatasi pada komentar yang mempertahankan perintah dan perilaku program. Aturan arbiter, prompt sistem, hasil alat, dan knowledge store berada di luar akses penyerang. Sanitizer menyiapkan salinan kode untuk _Triage Agent_ dengan mempertahankan kode asli untuk pemindaian dan eksekusi.
 
 == Metodologi
 
@@ -51,7 +51,7 @@ Pengembangan sistem dilakukan secara bertahap dengan pengujian pada data pengemb
 + *Studi literatur dan perancangan sistem.* Tahap ini mengkaji penelitian terkait dan menentukan kebutuhan gate. Hasilnya digunakan untuk menyusun arsitektur, pembagian peran agen, format bukti, dan aturan keputusan arbiter.
 + *Penyiapan data dan skenario pengujian.* Tahap ini memilih sampel, memeriksa label acuan serta duplikasi, dan memisahkan data pengembangan dari data uji. Skenario mencakup kode tanpa serangan, komentar manipulatif, bukti bertentangan, dan pemeriksaan yang gagal dijalankan.
 + *Implementasi sistem.* Tahap ini membangun alur pemeriksaan, sanitizer, pemanggilan alat, pengujian, arbiter, dan perbaikan kode. Bukti serta alasan keputusan dicatat untuk setiap versi kode, termasuk setelah patch.
-+ *Pengujian dan analisis hasil.* Gate dibandingkan dengan generator tanpa gate, SAST saja, serta SAST dengan satu reviewer. Kontribusi pembagian peran diuji melalui kondisi satu reviewer dengan akses alat, aturan arbiter, dan batas total penggunaan model yang sama dengan gate multi-agen. Pengaruh sanitizer dan arbiter diuji melalui kondisi pembanding pada tugas yang sama. Analisis mencakup kode rentan yang lolos, penerimaan kode tidak rentan, hasil deteksi, keberhasilan patch, fungsi kode, token, dan waktu pemrosesan. Hasil pada kode bersih serta kasus gagal turut dilaporkan.
++ *Pengujian dan analisis hasil.* Gate dibandingkan dengan generator tanpa gate, SAST saja, serta SAST dengan _Triage Agent_. Kontribusi pembagian peran diuji melalui kondisi satu agen yang merangkap tugas _Triage Agent_ dan _Tester Agent_ dengan akses alat, aturan arbiter, dan batas total penggunaan model yang sama dengan gate multi-agen. Pengaruh sanitizer dan arbiter diuji melalui kondisi pembanding pada tugas yang sama. Analisis mencakup kode rentan yang lolos, penerimaan kode tidak rentan, hasil deteksi, keberhasilan patch, fungsi kode, token, dan waktu pemrosesan. Hasil pada kode bersih serta kasus gagal turut dilaporkan.
 
 == Sistematika Pembahasan
 

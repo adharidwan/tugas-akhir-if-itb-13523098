@@ -2,34 +2,32 @@
 
 == Analisis Masalah
 
-Masukan utama sistem adalah satu proyek aplikasi backend hasil LLM. Proyek mencakup kode sumber, daftar dependensi, konfigurasi untuk menjalankan layanan, dan spesifikasi OpenAPI. Sistem menyediakan lingkungan eksekusi, pengujian internal, serta kebijakan keamanan yang berlaku untuk skenario tersebut.
+_Triage Agent_ dan _Tester Agent_ dapat memeriksa operasi API yang sama dalam kondisi berbeda. Misalnya, _Triage Agent_ menduga pengguna tanpa izin dapat membaca dokumen, sedangkan _Tester Agent_ hanya mengusulkan uji akses pemilik. Keberhasilan pemilik membaca dokumen belum menjawab dugaan tersebut. Bukti baru bertentangan jika penilaian dan hasil uji mengarah pada kesimpulan berbeda untuk kondisi yang sama.
 
-Spesifikasi OpenAPI menjelaskan operasi, masukan, dan respons layanan. Kebijakan keamanan melengkapi spesifikasi dengan batasan seperti hak akses pengguna. Keduanya menjadi dasar penilaian sehingga pengguna cukup menyerahkan proyek beserta spesifikasi API tanpa menyusun dokumen kebutuhan terpisah.
-
-Perubahan pada satu bagian aplikasi dapat memengaruhi beberapa operasi API. Karena itu, arbiter perlu memastikan seluruh hasil pemeriksaan berasal dari versi aplikasi yang sama. Lampiran E memuat contoh keputusan.
+Sistem perlu menentukan siapa yang melengkapi bukti dan kapan temuan cukup kuat untuk mendasari perubahan kode. Perbaikan yang menolak semua permintaan dapat mencegah akses tanpa izin sekaligus menghalangi pemilik. Karena itu, setiap versi hasil perbaikan perlu menjalani uji keamanan dan fungsi sebelum diterima.
 
 == Analisis Alternatif Solusi
 
-SAST saja dapat mendeteksi pola kelemahan sesuai aturan alat. Penambahan satu agen memungkinkan penelaahan konteks peringatan. Alternatif ketiga menggabungkan kedua langkah tersebut dengan uji fungsi, uji keamanan, dan perbaikan kode.
+Penelitian ini menggunakan tiga konfigurasi pembanding. Kondisi tanpa pemeriksaan menunjukkan akibat menerima semua aplikasi. SAST mendeteksi pola kelemahan dalam kode. Penambahan _Triage Agent_ memungkinkan penelaahan konteks setiap peringatan. Ketiga konfigurasi tersebut belum menggunakan hasil eksekusi aplikasi untuk menentukan penerimaan.
 
-Penelitian ini memilih alternatif ketiga untuk menguji cara mengambil keputusan ketika bukti tidak lengkap atau bertentangan. Dua alternatif pertama menjadi pembanding. Lampiran B menjelaskan cara mengukur pengaruh setiap komponen terhadap keputusan dan biaya.
+Penulis memilih sistem multi-agen agar dugaan _Triage Agent_ dapat diperiksa melalui kasus uji yang diusulkan _Tester Agent_. Penelitian ini mengukur apakah pembagian tugas tersebut memengaruhi ketepatan keputusan dan biaya pemeriksaan. Lampiran B merinci rancangan perbandingan.
 
 == Deskripsi Umum Solusi
 
-Sistem menggunakan tiga agen dengan dua persona. Agen penilai dan agen penguji menggunakan persona penguji, sedangkan agen perbaikan menggunakan persona pengembang.
+Pengguna menyerahkan proyek aplikasi _backend_ hasil LLM yang mencakup kode sumber, dependensi, konfigurasi layanan, dan spesifikasi OpenAPI. Pengendali mencatat versi proyek serta menyiapkan lingkungan, kebijakan keamanan, dan uji internal sesuai skenario.
 
-Pengendali mencatat versi proyek, spesifikasi API, konfigurasi, dan kebijakan. Agen penilai menelaah temuan Semgrep dan Bandit dalam konteks kode sumber. Agen penguji memilih variasi masukan dari pola uji internal yang telah divalidasi.
+Dari tiga agen berbasis LLM, _Triage Agent_ dan _Tester Agent_ menggunakan persona _Tester_, sedangkan _Repair Agent_ menggunakan persona _Developer_. _Triage Agent_ menelaah temuan Semgrep dan Bandit serta menjelaskan kondisi yang mendasari setiap dugaan. _Tester Agent_ memilih variasi masukan dari pola uji internal untuk memeriksa kondisi tersebut. _Repair Agent_ mengubah kode atas permintaan arbiter.
 
-Pelaksana uji menjalankan aplikasi dalam lingkungan Docker yang terisolasi dan memeriksa respons API. Pengendali mencocokkan hasil dengan versi aplikasi dan daftar pemeriksaan wajib. Arbiter memeriksa apakah usulan pengujian mencakup operasi API dan kondisi yang dinilai. Arbiter hanya mengesampingkan temuan alat jika hasil pemeriksaan mendukung penilaian agen.
+_Test Runner_ menjalankan uji wajib dan kasus usulan dalam lingkungan Docker yang terisolasi. Validator memeriksa kelengkapan hasil wajib dan kesesuaian versi. Arbiter memeriksa apakah kasus uji mencakup operasi dan kondisi yang dinilai serta apakah hasilnya mendukung kesimpulan agen.
 
-Jika hasil wajib belum tersedia atau bukti saling bertentangan, pengendali mengulangi pemeriksaan terkait satu kali. Untuk menelusuri pertentangan bukti, agen penilai meninjau kembali dasar temuannya dan agen penguji memilih kasus uji yang sesuai. Arbiter menahan aplikasi (_block_) jika bukti tetap tidak lengkap atau saling bertentangan.
+Jika hasil wajib hilang atau berasal dari versi lain, pengendali menjadwalkan ulang pemeriksaan terkait. Jika kasus uji belum mencakup kondisi yang dinilai, _Tester Agent_ melengkapinya. Jika bukti bertentangan, _Triage Agent_ meninjau kembali alasannya dan _Tester Agent_ memilih kasus uji untuk kondisi yang diperselisihkan. Pengendali menjalankan pemeriksaan ulang satu kali pada versi yang sama. Arbiter menahan aplikasi (_block_) jika bukti tetap tidak lengkap atau bertentangan.
 
-Arbiter menerima aplikasi (_pass_) jika seluruh pemeriksaan wajib selesai, fungsi dan kebijakan keamanan terpenuhi dalam cakupan uji, serta semua temuan yang menghalangi penerimaan telah diselesaikan. Jika masalah dapat diperbaiki dan kesempatan masih tersedia, arbiter meminta perbaikan (_revise_). Agen perbaikan kemudian mengubah kode berdasarkan temuan yang telah dikonfirmasi.
+Arbiter hanya mengesampingkan peringatan jika bukti mendukung alasan _Triage Agent_. Arbiter menerima aplikasi (_pass_) jika semua pemeriksaan wajib selesai, uji fungsi dan keamanan lulus, serta tidak ada temuan yang menghalangi penerimaan.
 
-Sistem membangun ulang aplikasi dan mengulangi pemeriksaan di lingkungan yang bersih. Jika masalah belum teratasi setelah dua perbaikan, arbiter menahan aplikasi. Sistem menyimpan versi akhir aplikasi, keputusan, dan laporan pemeriksaan. Lampiran C dan D memperlihatkan alur dan interaksi antarkomponen.
+Untuk masalah yang dapat diperbaiki, arbiter meminta perubahan kode (_revise_) hingga dua kali. Setiap versi baru menjalani seluruh pemeriksaan di lingkungan bersih. Arbiter menahan aplikasi jika masalah tidak dapat diperbaiki atau tetap ada setelah dua perbaikan. Sistem menyimpan versi akhir, keputusan, dan bukti pendukung. Lampiran C dan D menggambarkan alur dan interaksi antarkomponen.
 
 == Alur Pengembangan dan Kakas
 
-Penulis akan membangun program pengendali dengan Python. Tahap pertama mencakup integrasi pemindai, pelaksana uji, dan pencatatan hasil. Tahap berikutnya mencakup integrasi agen dan arbiter. Aturan keputusan disimpan dalam berkas YAML agar setiap perubahan aturan dapat ditelusuri.
+Penulis akan mengintegrasikan pemindai, _Test Runner_, dan validator melalui pengendali berbasis Python, kemudian menambahkan ketiga agen dan arbiter. Aturan keputusan disimpan dalam berkas YAML.
 
-Penyaring komentar (_sanitizer_) hanya mengubah salinan kode yang dibaca agen penilai. Pemindai dan pelaksana uji menggunakan proyek asli. Pengaruh penyaringan diukur pada pasangan aplikasi yang hanya berbeda pada komentar.
+Evaluasi mencakup penanganan bukti oleh agen, perbandingan kesalahan keputusan dan biaya sebelum perbaikan, serta verifikasi keluaran agen. Evaluator terpisah menjalankan uji acuan BaxBench pada versi awal dan akhir. Lampiran E memuat aturan keputusan dan ukuran evaluasi.

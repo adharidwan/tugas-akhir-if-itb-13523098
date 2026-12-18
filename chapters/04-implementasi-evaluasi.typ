@@ -12,7 +12,7 @@ Proposal kemudian dibahas bersama pembimbing untuk meninjau kesesuaian fokus sec
 
 Pengerjaan diawali dengan studi kelayakan terhadap tugas Python pada lima CWE yang telah ditetapkan. Tahap ini memeriksa kebutuhan lingkungan, dependensi, aturan alat, dan kemungkinan penyusunan pengujian fungsi serta keamanan. Identitas model, batas sumber daya, dan jumlah pengulangan dipilih melalui data pengembangan sebelum evaluasi akhir.
 
-Sistem selanjutnya dirancang lebih rinci dan diimplementasikan secara bertahap. Pengembangan dimulai dari penerimaan kode, pemindaian statis, dan pelaksanaan pengujian, kemudian dilanjutkan dengan agen Triage, Testing, dan Fixer, validator bukti, serta arbiter. Integrasi dilakukan melalui pengujian pada data pengembangan agar kegagalan suatu komponen dapat ditelusuri sebelum seluruh alur digunakan.
+Sistem selanjutnya dirancang lebih rinci dan diimplementasikan secara bertahap. Pengembangan dimulai dari penerimaan kode, pemindaian statis, dan pelaksanaan pengujian, kemudian dilanjutkan dengan integrasi _Triage Agent_, _Tester Agent_, _Repair Agent_, validator bukti, dan arbiter. Integrasi dilakukan melalui pengujian pada data pengembangan agar kegagalan suatu komponen dapat ditelusuri sebelum seluruh alur digunakan.
 
 Setelah konfigurasi ditetapkan, eksperimen utama dijalankan pada data uji yang terpisah. Hasilnya dianalisis untuk menjawab rumusan masalah, mencakup ketepatan deteksi dan penerimaan kode, keberhasilan perbaikan, ketahanan reviewer, serta biaya. Temuan, kasus gagal, dan keterbatasan kemudian disusun dalam laporan akhir beserta artefak yang mendukung pengulangan eksperimen.
 
@@ -48,7 +48,7 @@ Urutan pekerjaan dirangkum pada @bab4-tahapan. Penyempurnaan rancangan dapat ber
 
 Data tugas dipilih dari snapshot SecurityEval dan subset Python LLMSecEval yang dijelaskan pada Bab II. Kontrak fungsi dan kebutuhan keamanan disusun sebelum keluaran model dinilai. Tugas dengan asal sama, termasuk variasi kode dan pasangan serangan, dikelompokkan sebelum pembagian data pengembangan dan data uji. Label acuan dan pengujian evaluasi disiapkan terpisah dari informasi yang dapat dibaca agen serta arbiter.
 
-Generator menyiapkan kode awal yang dibekukan sebagai masukan bersama. Pembanding utama mencakup kode tanpa gate, SAST saja, SAST dengan satu reviewer LLM, dan gate lengkap. Pengaruh pembagian peran diperiksa melalui kondisi yang menggabungkan Triage dan Testing dalam satu konteks, dengan akses alat, model dasar, Fixer, batas total token, dan kesempatan revisi yang sama. Kondisi tambahan menonaktifkan sanitizer atau mengganti penentu keputusan arbiter dengan reviewer LLM atas bukti yang sama.
+Generator menyiapkan kode awal yang dibekukan sebagai masukan bersama. Pembanding utama mencakup kode tanpa gate, SAST saja, SAST dengan _Triage Agent_, dan gate lengkap. Pengaruh pembagian peran diperiksa melalui kondisi yang menggabungkan _Triage Agent_ dan _Tester Agent_ dalam satu konteks, dengan akses alat, model dasar, _Repair Agent_, batas total token, dan kesempatan revisi yang sama. Kondisi tambahan menonaktifkan sanitizer atau membandingkan keputusan arbiter dengan rekomendasi _Triage Agent_ atas bukti yang sama.
 
 Pengujian mencakup kode tanpa serangan, pasangan komentar manipulatif yang mempertahankan program, serta kegagalan seperti timeout, hasil wajib yang hilang, dan bukti versi lama. Alur perbaikan diperiksa terhadap patch identik, siklus versi, regresi fungsi, dan batas awal dua ronde. Pengulangan kegagalan sementara dibatasi satu kali dan dicatat terpisah dari ronde perbaikan.
 

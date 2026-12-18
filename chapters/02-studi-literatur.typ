@@ -54,7 +54,7 @@ Berbeda dari penyaringan peringatan, QRS menggunakan LLM untuk membentuk kueri C
 
 === Peran SAST dalam pengambilan keputusan
 
-Dalam rancangan penelitian ini, agen Analyse memeriksa kode dengan bantuan Semgrep dan Bandit. Agen Triage kemudian menilai apakah temuan tersebut sesuai dengan kondisi kode. Pemisahan tugas ini diperlukan karena menemukan pola yang mencurigakan dan memutuskan kebenaran suatu temuan merupakan dua pekerjaan berbeda. Hasil pemeriksaan perlu memuat lokasi, jenis CWE, tingkat keparahan, aturan asal, dan alasan yang mendukung temuan.
+Dalam rancangan penelitian ini, Semgrep dan Bandit memindai kode. _Triage Agent_ kemudian menilai apakah temuan tersebut sesuai dengan kondisi kode. Pemisahan tugas ini diperlukan karena menemukan pola yang mencurigakan dan memutuskan kebenaran suatu temuan merupakan dua pekerjaan berbeda. Hasil pemeriksaan perlu memuat lokasi, jenis CWE, tingkat keparahan, aturan asal, dan alasan yang mendukung temuan.
 
 Jika beberapa alat melaporkan masalah yang sama, temuan perlu digabungkan agar satu kelemahan tidak dihitung berulang. Setiap hasil juga perlu dihubungkan dengan versi kode yang diperiksa. Setelah kode diperbaiki, hasil pemeriksaan versi sebelumnya tidak dapat langsung digunakan untuk menerima versi baru. Penjelasan LLM dapat membantu memahami masalah, tetapi tetap perlu dibedakan dari bukti hasil pengujian.
 
@@ -92,7 +92,7 @@ Debat tidak selalu menghasilkan keputusan yang benar. Refute-or-Promote mengguna
 
 === Evidence-Based Arbiter
 
-Arbiter adalah bagian yang menentukan keputusan akhir berdasarkan hasil pemeriksaan. Dalam penelitian ini, _Evidence-Based Arbiter_ merupakan nama komponen yang direncanakan menggunakan hasil SAST, hasil pengujian, dan konfirmasi Validation sebagai dasar keputusan. Bukti SAST berupa peringatan perlu dibedakan dari kelemahan yang berhasil dikonfirmasi melalui pengujian. Validation memeriksa kesesuaian bukti, kemudian arbiter non-LLM menerapkan aturan keamanan yang disimpan dalam YAML.
+Arbiter adalah bagian yang menentukan keputusan akhir berdasarkan hasil pemeriksaan. Dalam penelitian ini, _Evidence-Based Arbiter_ merupakan nama komponen yang direncanakan menggunakan hasil SAST, hasil pengujian, dan konfirmasi validator sebagai dasar keputusan. Bukti SAST berupa peringatan perlu dibedakan dari kelemahan yang berhasil dikonfirmasi melalui pengujian. Validator memeriksa kesesuaian bukti, kemudian arbiter non-LLM menerapkan aturan keamanan yang disimpan dalam YAML.
 
 ReasonVul menggabungkan penilaian agen melalui kesepakatan dan debat. Jika seluruh agen sepakat, hasilnya diterima. Jika kesepakatan belum tercapai sampai batas ronde, metode tersebut menetapkan hasil tidak rentan #cite(<bab2-25>). Pada gate yang direncanakan, bukti yang bertentangan atau pemeriksaan wajib yang belum selesai diarahkan untuk ditinjau manusia. Pengaruhnya terhadap kode rentan yang lolos dan banyaknya kode yang ditahan perlu dibandingkan.
 
@@ -102,11 +102,11 @@ QASecClaw lebih dekat dari sisi penggunaan hasil SAST. Ketika LLM gagal, mengala
 
 Refute-or-Promote juga mensyaratkan bukti hasil pengujian sebelum temuan dilaporkan kepada pengelola perangkat lunak. Perpindahan tahap dikelola agen orkestrator, dengan peninjauan manusia terhadap temuan akhir #cite(<bab2-01>). Sementara itu, AutoSafeCoder sudah menghubungkan pemeriksaan dan perbaikan kode melalui umpan balik agen #cite(<bab2-22>). Rancangan penelitian ini menggunakan aturan penerimaan kode hasil generasi yang menghubungkan bukti pemeriksaan dengan keputusan serta pemeriksaan ulang setelah patch.
 
-Arbiter menentukan _pass_, _revise_, atau _block_. Pass berarti kode memenuhi syarat pemeriksaan wajib. Revise berarti kode perlu diperbaiki dan diperiksa ulang. Block berarti kode ditahan untuk ditinjau manusia. Menurut rancangan awal, Triage tidak dapat sendirian membatalkan temuan SAST berkeparahan tinggi yang belum diselesaikan. Aturan ini perlu diuji karena dapat menahan kode rentan sekaligus menambah kasus yang sebenarnya tidak rentan untuk ditinjau.
+Arbiter menentukan _pass_, _revise_, atau _block_. Pass berarti kode memenuhi syarat pemeriksaan wajib. Revise berarti kode perlu diperbaiki dan diperiksa ulang. Block berarti kode ditahan untuk ditinjau manusia. Menurut rancangan awal, _Triage Agent_ tidak dapat sendirian membatalkan temuan SAST berkeparahan tinggi yang belum diselesaikan. Aturan ini perlu diuji karena dapat menahan kode rentan sekaligus menambah kasus yang sebenarnya tidak rentan untuk ditinjau.
 
 Kode yang diterima dapat diberi label _Verified_, dengan arti telah melewati pemeriksaan yang ditetapkan. Label tersebut bukan jaminan bahwa kode bebas dari seluruh kelemahan. Alasan keputusan perlu mencatat aturan, versi kode, dan bukti yang digunakan. Setelah kode berubah, bukti dari versi sebelumnya perlu diperbarui melalui pemeriksaan ulang.
 
-Berdasarkan perbandingan tersebut, kontribusi yang diusulkan terletak pada aturan penggabungan bukti dan penanganan hasil yang bertentangan dalam gate. Evaluasinya juga mencakup pengaruh sanitizer dan manipulasi reviewer terhadap keputusan akhir. Manfaat rancangan ini perlu ditunjukkan melalui pengujian; nama Evidence-Based Arbiter dan penggunaan YAML sendiri tidak menunjukkan peningkatan keamanan.
+Berdasarkan perbandingan tersebut, kontribusi yang diusulkan terletak pada aturan penggabungan bukti dan penanganan hasil yang bertentangan dalam gate. Evaluasinya juga mencakup pengaruh sanitizer dan manipulasi masukan _Triage Agent_ terhadap keputusan akhir. Manfaat rancangan ini perlu ditunjukkan melalui pengujian; nama Evidence-Based Arbiter dan penggunaan YAML sendiri tidak menunjukkan peningkatan keamanan.
 
 === Biaya penggunaan model
 
@@ -126,7 +126,7 @@ LLMLOOP menghubungkan perbaikan kode dengan perbaikan pengujiannya melalui beber
 
 === Pemisahan agen perbaikan
 
-Model yang membuat kode dapat diminta memperbaiki keluarannya sendiri. Cara ini disebut _self-repair_. Pilihan lainnya adalah menggunakan agen Fixer yang terpisah dari generator. Model lain dapat memberikan cara penyelesaian berbeda, tetapi tetap mungkin memiliki kesalahan yang sama. Olausson dkk. menunjukkan bahwa manfaat self-repair bergantung pada kualitas umpan balik dan biaya percobaan #cite(<bab2-23>). Oleh karena itu, penggunaan model berbeda perlu dibandingkan dengan model yang sama pada tugas dan anggaran yang sebanding.
+Model yang membuat kode dapat diminta memperbaiki keluarannya sendiri. Cara ini disebut _self-repair_. Pilihan lainnya adalah menggunakan _Repair Agent_ yang terpisah dari generator. Model lain dapat memberikan cara penyelesaian berbeda, tetapi tetap mungkin memiliki kesalahan yang sama. Olausson dkk. menunjukkan bahwa manfaat self-repair bergantung pada kualitas umpan balik dan biaya percobaan #cite(<bab2-23>). Oleh karena itu, penggunaan model berbeda perlu dibandingkan dengan model yang sama pada tugas dan anggaran yang sebanding.
 
 Model juga dapat menerima contoh perbaikan dari penyimpanan pengetahuan atau _knowledge store_. Pengambilan contoh yang sesuai disebut _retrieval_. AutoPatch menggunakan informasi CVE untuk membantu pemeriksaan dan perbaikan, sedangkan penelitian multi-tool menyimpan hasil perbaikan yang telah lolos pengujian agar dapat digunakan kembali #cite(<bab2-29>) #cite(<bab2-32>).
 
@@ -162,7 +162,7 @@ Perbedaan hasil ini menunjukkan pentingnya mempertahankan tugas utama ketika men
 
 Sanitizer adalah bagian non-LLM yang menyiapkan masukan sebelum dibaca reviewer, misalnya dengan mengurangi komentar yang mengandung instruksi pengalih. Penghapusan informasi belum tentu membantu, sebagaimana ditemukan Thornton pada model yang lebih lemah #cite(<bab2-34>). Pada Python, docstring juga dapat diakses melalui atribut `__doc__` saat program berjalan #cite(<bab2-26>). Karena itu, penghapusan docstring tidak dapat selalu dianggap mempertahankan perilaku program. Proyeksi untuk reviewer perlu dibedakan dari kode asli yang dipindai dan dijalankan, serta tetap menyimpan hubungan nomor baris.
 
-Manfaat sanitizer akan dinilai dengan membandingkan gate yang menggunakannya dan gate yang tidak menggunakannya. Pengujian memakai sampel yang sama, baik tanpa serangan maupun setelah disisipi serangan. Kelemahan kode harus tetap ada pada kedua sampel. Jika perubahan komentar sekaligus menghilangkan kelemahan atau mengubah fungsi program, perbedaan keputusan reviewer tidak lagi menunjukkan pengaruh serangan pada kasus yang sama.
+Manfaat sanitizer akan dinilai dengan membandingkan gate yang menggunakannya dan gate yang tidak menggunakannya. Pengujian memakai sampel yang sama, baik tanpa serangan maupun setelah disisipi serangan. Kelemahan kode harus tetap ada pada kedua sampel. Jika perubahan komentar sekaligus menghilangkan kelemahan atau mengubah fungsi program, perbedaan penilaian _Triage Agent_ tidak lagi menunjukkan pengaruh serangan pada kasus yang sama.
 
 Selain keberhasilan serangan, pengujian perlu mencatat perubahan presisi, recall, dan jumlah kode rentan yang diterima. _Attack success rate_ adalah proporsi serangan yang mencapai tujuan pada kasus yang diuji. Perhitungannya perlu menjelaskan kasus mana yang masuk ke penyebut. Kelemahan yang memang tidak terdeteksi sejak awal perlu dibedakan dari kelemahan yang baru terlewat setelah komentar serangan ditambahkan.
 
