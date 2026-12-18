@@ -36,7 +36,7 @@ AutoSafeCoder membagi pekerjaan antara agen pembuat kode, agen analisis statis, 
 
 Cemri dkk. mengelompokkan kegagalan sistem multi-agen ke dalam tiga kategori yang mencakup rancangan sistem, ketidakselarasan antaragen, dan verifikasi tugas #cite(<cemri2025fail>). Dalam pengujian aplikasi, ketidakselarasan dapat terjadi ketika _Triage Agent_ mempertanyakan akses pengguna tanpa izin, tetapi _Tester Agent_ hanya mengusulkan uji akses pemilik. Masing-masing agen dapat menyelesaikan tugasnya tanpa menjawab dugaan yang sama.
 
-Bukti yang tidak lengkap dan bukti yang bertentangan memerlukan tindak lanjut berbeda. Bukti belum lengkap jika hasil yang diperlukan belum tersedia. Bukti bertentangan jika dua hasil mendukung kesimpulan yang berbeda untuk kondisi yang sama. Misalnya, _Triage Agent_ menyimpulkan bahwa pemeriksaan izin selalu dijalankan, tetapi hasil uji menunjukkan bahwa pengguna tanpa izin menerima dokumen.
+Bukti tidak lengkap jika hasil wajib belum tersedia untuk versi yang dinilai atau pengujian belum mencakup kondisi yang dipersoalkan. Bukti bertentangan jika penilaian dan hasil uji berbeda untuk kondisi dan versi yang sama. Misalnya, _Triage Agent_ menyimpulkan bahwa akses ditolak, tetapi pengguna tanpa izin menerima dokumen.
 
 ReasonVul menggunakan debat terstruktur untuk membahas perbedaan hasil analisis antaragen #cite(<bab2-25>). VulTrial membagi tugas antara peneliti keamanan, penulis kode, moderator, dan panel penilai #cite(<bab2-38>). Jika perbedaan penilaian menyangkut perilaku aplikasi, pengujian dapat memberikan bukti tambahan. _Triage Agent_ perlu menjelaskan kondisi yang mendasari temuannya agar _Tester Agent_ dapat memilih kasus uji yang relevan dan _Repair Agent_ dapat menelusuri penyebab masalah.
 
@@ -54,7 +54,7 @@ Penilaian agen juga dapat dipengaruhi oleh informasi di dalam kode. Thornton men
 
 === Verifikasi Perbaikan dan Keputusan Arbiter
 
-Arbiter merupakan komponen yang menerapkan aturan keputusan pada bukti pemeriksaan. Kesesuaian bukti dengan program dan kondisi yang dinilai penting karena hasil yang benar untuk satu kondisi dapat menghasilkan kesimpulan keliru jika diterapkan pada kondisi lain #cite(<almamun2026beyond>). Setelah kode diperbaiki, hasil uji versi awal tetap berguna untuk menelusuri masalah, tetapi penerimaan versi baru memerlukan hasil pemeriksaan atas versi tersebut.
+Dalam penelitian ini, _security gate_ menentukan apakah suatu versi aplikasi memenuhi syarat penerimaan. Penulis menyebut komponen yang menerapkan aturan keputusan pada bukti pemeriksaan sebagai _Evidence-Based Arbiter_. Hasil uji hanya relevan untuk kondisi dan versi yang diperiksa #cite(<almamun2026beyond>).
 
 Dalam penelitian ini, arbiter menggunakan hasil pemeriksaan untuk menentukan apakah aplikasi dapat diterima, perlu diperbaiki, atau harus ditahan untuk ditinjau. Jika hasil uji wajib belum tersedia, arbiter belum memiliki dasar untuk menyatakan bahwa kebutuhan terkait telah terpenuhi. Jika perbaikan mengatasi pelanggaran hak akses tetapi pemilik kehilangan akses, hasil uji fungsi menunjukkan bahwa perbaikan masih perlu ditinjau.
 
@@ -68,22 +68,19 @@ Evaluasi klasifikasi membedakan jenis kesalahan berdasarkan kondisi acuan setiap
 
 Perbandingan menggunakan salinan aplikasi awal yang sama. Kondisi tanpa pemeriksaan menunjukkan akibat jika semua aplikasi diterima. SAST saja menunjukkan hasil keputusan berdasarkan peringatan alat. SAST dengan _Triage Agent_ menunjukkan perubahan keputusan setelah triase. Ketiga konfigurasi ini menjadi pembanding bagi sistem multi-agen sebelum perbaikan dilakukan.
 
-Biaya penggunaan model diukur melalui jumlah token, sedangkan waktu pemeriksaan diukur melalui durasi hingga keputusan awal. Dalam Beyond QASecClaw, peningkatan jumlah konteks agen dari satu menjadi 50 pada delapan kasus meningkatkan penggunaan token sekitar 49 kali tanpa mengurangi jumlah kasus bermasalah yang diloloskan #cite(<almamun2026beyond>). Biaya perbaikan dan pengujian ulang dicatat terpisah agar perbandingan awal mencakup tahap yang sama.
+Dalam penelitian ini, biaya pemeriksaan dinyatakan dalam jumlah token dan waktu hingga keputusan awal. Keduanya dilaporkan terpisah tanpa konversi ke nilai uang. Dalam Beyond QASecClaw, peningkatan jumlah konteks agen dari satu menjadi 50 pada delapan kasus meningkatkan penggunaan token sekitar 49 kali tanpa mengurangi jumlah kasus bermasalah yang diloloskan #cite(<almamun2026beyond>). Biaya setelah perubahan kode dicatat terpisah.
 
 === BaxBench sebagai Acuan Evaluasi
 
-BaxBench menyediakan 392 tugas pembuatan aplikasi _backend_ beserta pengujian fungsi dan keamanan #cite(<vero2025baxbench>). Penelitian ini menggunakan sebagian skenario BaxBench untuk mengevaluasi aplikasi yang sudah dihasilkan oleh LLM. Pengujian internal memandu pemeriksaan dan perbaikan. Evaluator terpisah menjalankan uji acuan BaxBench tanpa memberikan kasus uji maupun hasilnya kepada agen dan arbiter.
+BaxBench mencakup 392 tugas dari kombinasi 28 skenario dan 14 kerangka kerja #cite(<vero2025baxbench>). Penelitian ini menggunakan sebagian skenario dengan Flask. Penulis menyusun uji internal dari spesifikasi API dan kebutuhan skenario tanpa menyalin uji acuan. Evaluator menjalankan uji acuan secara terpisah. Agen dan arbiter tidak menerima kasus maupun hasil uji acuan.
 
-Hasil acuan pada versi awal digunakan untuk menilai keputusan penerimaan. Pada versi akhir, hasil acuan menunjukkan apakah aplikasi yang semula gagal uji keamanan kemudian lulus seluruh pengujian. Regresi fungsi dinilai pada aplikasi yang semula lulus uji fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran D merinci ukuran evaluasi.
+Hasil acuan pada versi awal digunakan untuk menilai keputusan penerimaan. Pada versi akhir, hasil acuan menunjukkan apakah aplikasi yang semula gagal uji keamanan kemudian lulus seluruh pengujian. Regresi fungsi dinilai pada aplikasi yang semula lulus uji fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran E merinci ukuran evaluasi.
 
 == Penelitian Terkait
 
-AutoSafeCoder membagi tugas pengembangan dan pengujian #cite(<bab2-22>), sedangkan ReasonVul dan VulTrial membahas perbedaan penilaian antaragen #cite(<bab2-25>) #cite(<bab2-38>). Penelitian ini mengkaji siapa yang melengkapi bukti dan siapa yang meninjau kembali temuan ketika hasil uji bertentangan dengan penilaian awal.
+Penelitian terkait mencakup pembagian tugas, penilaian temuan, serta verifikasi perbaikan. Tabel II.1 membandingkan batas evaluasi sepuluh penelitian dengan pengembangan yang diusulkan.
 
-QASecClaw mengukur dampak triase #cite(<bab2-05>) dan Evident memeriksa dasar untuk mengesampingkan peringatan #cite(<li2026evident>). Penelitian ini menelusuri dampak penilaian tersebut hingga keputusan penerimaan aplikasi serta membandingkan tingkat kesalahan dan biaya pemeriksaan.
-
-Seperti pada CodeSecEval, uji fungsi dan keamanan diterapkan pada tugas yang sama #cite(<bab2-14>). Penelitian ini mengaitkan hasil kedua uji pada aplikasi yang diperbaiki dengan bukti yang digunakan arbiter. Tabel II.1 merangkum pendekatan, batas evaluasi, dan relevansi sepuluh penelitian terdahulu.
-
+#pagebreak()
 #caption("II.1", "Ruang Lingkup dan Usulan Pengembangan") <komparasi>
 #tab((25%, 36%, 39%),
   [Penelitian], [Pendekatan dan batas evaluasi], [Pengembangan yang diusulkan],
@@ -103,10 +100,10 @@ Seperti pada CodeSecEval, uji fungsi dan keamanan diterapkan pada tugas yang sam
 #pagebreak()
 === Sintesis Penelitian Terdahulu
 
-Studi dalam Tabel II.1 menilai hasil pada satuan yang berbeda. QASecClaw menilai pengurangan peringatan keliru, sedangkan Evident memeriksa dasar untuk menyisihkan peringatan tertentu. Kedua hasil tersebut relevan untuk triase. Untuk menentukan penerimaan aplikasi, penelitian ini juga mempertimbangkan hasil uji fungsi dan keamanan serta kelengkapan bukti pada versi yang diperiksa.
+Penelitian pada Tabel II.1 membahas tiga persoalan yang saling berkaitan. Pertama, ReasonVul dan VulTrial menggunakan beberapa sudut pandang untuk menilai temuan. Dalam pengujian aplikasi, perbedaan penilaian perlu dibedakan dari kekurangan bukti. Jika pengujian hanya mencakup pemilik dokumen, agen penguji perlu melengkapi kasus uji. Jika pengguna tanpa izin menerima dokumen meskipun agen penelaah menyatakan akses ditolak, kedua agen perlu meninjau kondisi yang sama. Penelitian ini mengkaji pembagian tugas dan ketepatan tindak lanjut pada kedua keadaan tersebut.
 
-ReasonVul dan VulTrial menunjukkan cara menggunakan beberapa sudut pandang untuk menilai kode. Penelitian ini membatasi persoalan koordinasi pada keadaan yang memerlukan tindak lanjut, seperti hasil uji yang belum tersedia atau penilaian yang bertentangan dengan hasil pemeriksaan. Perbandingan antara pemisahan dan penggabungan peran menguji apakah pembagian tugas membantu sistem menangani keadaan tersebut.
+Kedua, QASecClaw mengukur pengurangan peringatan keliru, sedangkan Evident memeriksa dasar untuk menyisihkan peringatan. Berkurangnya jumlah peringatan belum menunjukkan berapa banyak aplikasi yang keliru diterima atau ditolak. Karena itu, penulis membandingkan keputusan sistem multi-agen dan tiga konfigurasi pembanding terhadap hasil uji acuan pada versi awal yang sama. Jumlah token dan waktu pemeriksaan menunjukkan biaya untuk mencapai setiap keputusan.
 
-Penelitian seperti AutoSafeCoder dan SecAwareCoder mengaitkan pemeriksaan dengan perbaikan kode. Pada tugas akhir ini, setiap perubahan menghasilkan versi aplikasi yang harus diperiksa kembali. Penelitian menilai apakah hasil perbaikan memenuhi uji keamanan dan apakah fungsi yang sebelumnya berjalan tetap tersedia. Hasil uji pada versi awal digunakan sebagai pembanding untuk menilai perubahan tersebut.
+Ketiga, Refute-or-Promote menunjukkan bahwa pengujian dapat membantah kesimpulan penelaah. AutoSafeCoder dan SecAwareCoder mengaitkan pemeriksaan dengan perbaikan kode. Untuk menentukan penerimaan aplikasi, arbiter perlu memeriksa apakah hasil uji mendukung penilaian agen dan apakah kasus uji mencakup kondisi temuan. Setelah kode berubah, pengujian pada versi baru diperlukan untuk menilai apakah masalah keamanan teratasi dan fungsi yang semula berjalan tetap tersedia.
 
-Dengan demikian, penelitian ini berfokus pada dasar penerimaan aplikasi di sepanjang proses pemeriksaan dan perbaikan. Evaluasi menghubungkan tiga aspek, yaitu penanganan bukti oleh agen, kesalahan keputusan serta biaya pemeriksaan, dan hasil verifikasi keluaran agen. Kesimpulan evaluasi dibatasi pada aplikasi dan kebutuhan yang tercakup dalam skenario yang diuji.
+Perbandingan keempat konfigurasi menunjukkan perbedaan kinerja sistem secara keseluruhan. Untuk menelaah peran tiap komponen, penulis juga membandingkan pelaksanaan triase dan penyusunan uji oleh satu atau dua agen serta membandingkan keputusan arbiter dengan aturan dasar pada bukti yang sama. Lampiran A merinci kedua perbandingan tersebut.

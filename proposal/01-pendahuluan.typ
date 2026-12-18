@@ -20,7 +20,7 @@ Pembagian tugas menimbulkan pertanyaan tentang dasar penerimaan aplikasi. Dalam 
 
 Tugas Akhir ini mengusulkan _multi-agent security gate_ yang menerima aplikasi backend hasil LLM. _Triage Agent_ menelaah temuan SAST, _Tester Agent_ mengusulkan kasus uji, dan _Repair Agent_ memperbaiki kode. _Evidence-Based Arbiter_ (arbiter) menilai bukti pemeriksaan pada versi aplikasi yang sama. Arbiter menerima aplikasi jika seluruh syarat terpenuhi atau meminta perbaikan jika masalah masih dapat diatasi. Sistem menguji ulang setiap versi hasil perbaikan. Jika bukti wajib tetap kurang atau bertentangan setelah pemeriksaan ulang, arbiter menahan aplikasi untuk ditinjau manusia.
 
-Untuk menilai manfaat dan biaya sistem, penelitian ini menggunakan tiga konfigurasi pembanding pada salinan aplikasi awal yang sama. Aplikasi tanpa pemeriksaan menjadi acuan untuk mengukur proporsi awal aplikasi rentan. SAST saja menunjukkan kemampuan alat mendeteksi kerentanan. SAST dengan _Triage Agent_ menunjukkan pengaruh triase.
+Penulis membandingkan sistem dengan tiga konfigurasi pada salinan aplikasi awal yang sama. Tanpa pemeriksaan, semua aplikasi diterima. SAST saja menunjukkan hasil keputusan berdasarkan peringatan alat. SAST dengan _Triage Agent_ menunjukkan pengaruh triase. Penulis juga menguji pemisahan tugas dan verifikasi arbiter secara terpisah.
 
 == Rumusan Masalah
 
@@ -30,19 +30,23 @@ Untuk menilai manfaat dan biaya sistem, penelitian ini menggunakan tiga konfigur
 
 == Tujuan dan Ukuran Keberhasilan
 
-Penelitian ini bertujuan merancang pembagian tugas antaragen dan mekanisme verifikasi keluaran agen dalam pengujian aplikasi backend hasil LLM. Penulis membandingkan tingkat kesalahan penerimaan dan penolakan serta biaya pemeriksaan pada versi awal aplikasi. Setelah perbaikan, penulis menilai apakah kerentanan teratasi dan fungsi aplikasi tetap berjalan. Pengaruh komentar manipulatif diuji sebagai bagian dari evaluasi verifikasi keluaran agen. Lampiran D memuat ukuran evaluasi.
++ Merancang dan mengevaluasi pembagian tugas antaragen dalam menangani bukti pemeriksaan yang tidak lengkap atau saling bertentangan.
++ Membandingkan tingkat kesalahan penerimaan dan penolakan aplikasi serta biaya pemeriksaan antara sistem multi-agen dan ketiga konfigurasi pembanding. Biaya diukur dari jumlah token dan waktu hingga keputusan awal.
++ Merancang dan mengevaluasi mekanisme arbiter dalam memverifikasi hasil penilaian, usulan pengujian, dan perbaikan kode berdasarkan kebutuhan keamanan dan fungsional aplikasi.
+
+Penulis menilai ketepatan tindak lanjut, kesesuaian penilaian dan kasus uji, keberhasilan perbaikan, serta regresi fungsi. Lampiran A memuat rancangan eksperimen dan Lampiran E merinci ukuran evaluasi.
 
 == Batasan Masalah
 
-+ Penelitian mencakup aplikasi backend hasil LLM yang menyediakan API sesuai skenario BaxBench #cite(<vero2025baxbench>). Cakupan awal menggunakan Python dan Flask. Kategori kelemahan mengikuti skenario yang layak diuji.
++ Sistem menerima proyek aplikasi Python dengan Flask hasil LLM beserta spesifikasi OpenAPI sesuai skenario BaxBench #cite(<vero2025baxbench>). Pembangkitan aplikasi merupakan tahap penyiapan sampel.
 + Sistem menggunakan model yang tersedia tanpa pelatihan tambahan. Semgrep dan Bandit memeriksa kode secara statis. Uji fungsi dan keamanan berjalan di lingkungan terisolasi.
-+ Sistem dapat memperbaiki kode hingga dua kali. Peninjauan oleh manusia berada di luar eksperimen.
-+ Pengujian menggunakan komentar manipulatif yang tidak mengubah perilaku program. Aturan keputusan dan hasil alat berada di luar jangkauan penulis komentar.
++ Untuk membatasi waktu dan penggunaan token, sistem melakukan paling banyak satu pemeriksaan ulang per versi dan dua perbaikan per aplikasi. Peninjauan manusia berada di luar eksperimen.
++ Pengujian tambahan menggunakan komentar manipulatif tanpa mengubah perilaku aplikasi. Penyaring hanya menghapus komentar pada salinan kode yang dibaca _Triage Agent_.
 
 #pagebreak()
 == Metodologi
 
-Penulis menggunakan siklus hidup pengembangan perangkat lunak (_Software Development Life Cycle_, SDLC) sebagai kerangka pengembangan sistem. Pengembangan dilakukan secara bertahap dan iteratif. Penulis menguji setiap komponen yang telah diimplementasikan dan menggunakan hasil pengujian untuk memperbaiki rancangan serta implementasi sistem. Setelah sistem terintegrasi, penulis melakukan eksperimen untuk mengevaluasi ketepatan keputusan dan biaya pemeriksaan.
+Penulis menggunakan siklus hidup pengembangan perangkat lunak (_Software Development Life Cycle_, SDLC) sebagai kerangka pengembangan sistem. Penulis mengembangkan dan menguji komponen secara bertahap serta memperbaikinya berdasarkan hasil pengujian. Setelah integrasi, penulis melakukan eksperimen terkontrol pada salinan aplikasi awal yang sama.
 
 Pelaksanaan Tugas Akhir mencakup tujuh tahap berikut.
 

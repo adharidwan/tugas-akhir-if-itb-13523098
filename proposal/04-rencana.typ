@@ -18,7 +18,7 @@
     ([Mengikuti Seminar Proposal],[Catatan masukan penguji],10,11),
     ([Menindaklanjuti masukan Sempro],[Revisi proposal],12,12),
     ([Menganalisis kebutuhan dan menyiapkan aplikasi uji],[Kebutuhan sistem dan aplikasi BaxBench],13,16),
-    ([Merancang arsitektur, alur uji, dan arbiter],[Arsitektur, rancangan uji, dan aturan keputusan],14,17),
+    ([Merancang sistem dan uji internal],[Arsitektur, kebijakan keamanan, uji wajib, dan aturan arbiter],14,17),
     ([Mengimplementasikan pemindai dan pelaksana uji],[Modul pemindaian dan Test Runner],17,20),
     ([Mengimplementasikan validator, arbiter, dan agen],[Prototipe dan konfigurasi pembanding],20,23),
   )),
@@ -26,7 +26,8 @@
     ([Mengintegrasikan sistem dan pembanding],[Prototipe dengan alur perbaikan dan uji ulang],24,26),
     ([Menguji prototipe pada data pengembangan],[Hasil uji awal pada data pengembangan],26,28),
     ([Menetapkan konfigurasi eksperimen],[Prototipe dan konfigurasi eksperimen final],28,31),
-    ([Menjalankan eksperimen dan analisis hasil],[Hasil eksperimen dan analisis],32,37),
+    ([Menjalankan eksperimen],[Keputusan, bukti, hasil acuan, jumlah token, dan durasi],32,36),
+    ([Menganalisis hasil],[Perbandingan hasil dan keterbatasan],35,37),
     ([Mempersiapkan sidang TA],[Materi presentasi sidang],38,39),
   )),
 )
@@ -76,9 +77,9 @@ Tabel IV.1 hingga IV.3 memuat jadwal Tugas Akhir dari November 2026 hingga Juli 
 #block(width:100%,above:12pt,below:6pt,sticky:true)[#align(center,text(size:12pt)[Tabel IV.3. Jadwal Pelaksanaan Tugas Akhir Bagian 3])] <jadwal-sempro>
 #jadwal(3)
 
-Setelah integrasi, penulis menjalankan uji awal pada skenario pengembangan untuk memeriksa kelengkapan hasil, pencatatan versi, dan alur pengujian ulang. Hasil uji awal digunakan untuk menetapkan konfigurasi sistem dan pembanding sebelum eksperimen utama.
+Penulis mendokumentasikan rancangan dan implementasi selama pengembangan. Setelah integrasi, penulis mengukur durasi dan penggunaan token pada uji awal, lalu menetapkan jumlah skenario, jumlah pengulangan, model, dan batas token sebelum eksperimen utama.
 
-Setelah evaluasi, penulis menyiapkan materi sidang yang merangkum hasil eksperimen, jawaban atas rumusan masalah, dan keterbatasan penelitian.
+Penulis melengkapi laporan dengan hasil analisis dan menyiapkan materi sidang yang merangkum jawaban atas rumusan masalah serta keterbatasan penelitian.
 
 #pagebreak()
 == Risiko dan Mitigasi
@@ -98,13 +99,13 @@ Tabel IV.4 merangkum risiko selama implementasi dan evaluasi sistem, dampak seti
   [Uji lingkungan dan pisahkan kendala teknis dari kegagalan fungsi.],
   [Acuan keliru atau data uji tumpang tindih.],
   [Hasil evaluasi dapat menyimpang dari kinerja sebenarnya.],
-  [Periksa acuan dan pisahkan skenario pengembangan dari skenario evaluasi.],
+  [Pisahkan uji internal dari uji acuan serta skenario pengembangan dari skenario evaluasi.],
   [Bukti tidak lengkap atau kedaluwarsa.],
   [Arbiter dapat menerima versi yang belum teruji.],
   [Periksa versi dan kelengkapan bukti. Ulangi pemeriksaan satu kali.],
   [Anggaran habis atau layanan terputus.],
   [Sebagian percobaan terhenti sebelum selesai.],
-  [Batasi penggunaan token dan simpan hasil setiap percobaan.],
+  [Perkirakan kebutuhan token dari uji awal dan simpan hasil setiap percobaan.],
   [Perbaikan berulang atau merusak fungsi.],
   [Masalah tetap ada atau fungsi yang semula berjalan gagal.],
   [Batasi perbaikan hingga dua kali. Uji fungsi dan keamanan setiap versi.],
@@ -116,6 +117,6 @@ Tabel IV.4 merangkum risiko selama implementasi dan evaluasi sistem, dampak seti
   [Tetapkan kriteria pemilihan dan skenario cadangan sebelum eksperimen.],
   [Arbiter menerima keluaran agen yang keliru.],
   [Aplikasi yang melanggar kebijakan dapat lolos.],
-  [Uji aturan dengan bukti bertentangan. Laporkan setiap kesalahan keputusan.],
+  [Uji aturan dengan keluaran yang tidak lengkap, salah format, atau bertentangan dengan hasil uji.],
 )
 ]
