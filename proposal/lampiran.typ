@@ -1,23 +1,7 @@
 #import "tabel.typ": tab, caption
 #let judul(body) = block(below: 15pt)[#strong(body)]
-#judul[Lampiran A. Perbandingan Penelitian Terdahulu] <studi>
-#caption("A.1", "Ruang Lingkup dan Usulan Pengembangan") <komparasi>
-#tab((25%, 36%, 39%),
-  [Penelitian], [Pendekatan dan batas evaluasi], [Pengembangan yang diusulkan],
-  [AutoSafeCoder #cite(<bab2-22>)], [Fungsi dan keamanan dinilai pada dua kumpulan tugas berbeda.], [Menilai fungsi dan keamanan pada versi aplikasi yang sama setelah setiap perbaikan.],
-  [SecAwareCoder #cite(<bab2-14>)], [Uji eksekusi memandu perbaikan. Cakupan bergantung pada kasus uji.], [Menentukan tindak lanjut jika hasil uji wajib belum tersedia atau bertentangan dengan bukti lain.],
-  [Multi-LLMSecCodeEval #cite(<bab2-28>)], [Analisis statis menjadi acuan utama keamanan pada sepuluh alur.], [Menambahkan uji eksekusi sebagai syarat penerimaan versi hasil perbaikan.],
-  [QASecClaw #cite(<bab2-05>)], [Penyaringan temuan Semgrep mengurangi peringatan salah sekaligus menyisihkan sebagian temuan benar.], [Membatasi kewenangan _Triage Agent_ dan mengukur aplikasi rentan yang lolos setelah triase.],
-  [ReasonVul #cite(<bab2-25>)], [Konflik setelah batas debat berakhir dengan label tidak rentan.], [Memeriksa ulang bukti dan menahan aplikasi jika pertentangan bukti belum terselesaikan.],
-  [VulTrial #cite(<bab2-38>)], [Panel LLM menilai validitas dan tindakan atas temuan.], [Menerapkan aturan program, menjalankan perbaikan, dan menguji ulang hasilnya.],
-  [Refute-or-Promote #cite(<bab2-01>)], [Konfirmasi empiris menyaring kandidat sebelum pelaporan. Cakupan deteksi belum diukur.], [Mengukur kesalahan penerimaan dan penolakan aplikasi berdasarkan uji acuan.],
-  [Evident #cite(<li2026evident>)], [Analisis formal menilai peringatan dalam konteks yang divalidasi.], [Memeriksa kelengkapan bukti lintas pemeriksaan sebelum menerima satu versi aplikasi.],
-  [Beyond QASecClaw #cite(<almamun2026beyond>)], [Kesesuaian bukti dikaji pada percobaan Java terpisah.], [Menguji pengaruh bukti lama dan hasil yang hilang sepanjang siklus perbaikan.],
-  [Thornton #cite(<bab2-34>)], [Efek komentar diukur pada deteksi agen penilai untuk sampel rentan.], [Menilai perubahan keputusan akhir pada aplikasi dengan dan tanpa penyaring komentar.],
-)
-#pagebreak()
-#judul[Lampiran B. Analisis Alternatif Solusi] <alternatif>
-#caption("B.1", "Perbandingan Alternatif Solusi") <banding>
+#judul[Lampiran A. Analisis Alternatif Solusi] <alternatif>
+#caption("A.1", "Perbandingan Alternatif Solusi") <banding>
 #tab((26%,39%,35%),
   [Konfigurasi],[Dasar keputusan awal],[Tujuan perbandingan],
   [Tanpa pemeriksaan],[Semua aplikasi diterima.],[Menentukan proporsi awal aplikasi yang gagal uji acuan.],
@@ -27,20 +11,8 @@
 )
 
 Penulis merencanakan 12–20 skenario BaxBench dengan tiga aplikasi per skenario (36–60 proyek). Jumlah akhir mengikuti hasil studi kelayakan. Seluruh variasi satu skenario masuk ke kelompok yang sama, baik pengembangan maupun evaluasi.
-
-*RQ1 — Pembagian tugas*
-
-Penulis membandingkan _Triage Agent_ dan _Tester Agent_ yang bekerja terpisah dengan satu agen yang menjalankan kedua tugas. _Repair Agent_ tetap tersedia pada kedua kondisi. Model, alat, batas token, aturan arbiter, dan kesempatan perbaikan disamakan. Pada salinan bukti yang sama, penulis menghilangkan satu hasil wajib atau menyertakan penilaian yang bertentangan dengan hasil uji. Penulis mencatat tindak lanjut dan keputusan setelah satu pemeriksaan ulang.
-
-*RQ2 — Ketepatan keputusan dan biaya*
-
-Keempat konfigurasi pada Tabel B.1 menerima salinan proyek awal yang sama. Penulis membandingkan keputusan sebelum perbaikan dengan hasil acuan yang sama. Pada konfigurasi ketiga, hanya _Triage Agent_ yang digunakan. Eksperimen penggabungan tugas pada RQ1 dilaporkan terpisah.
-
-*RQ3 — Verifikasi keluaran agen*
-
-Khusus dalam eksperimen ini, penulis membandingkan rekomendasi _Triage Agent_ dan keputusan arbiter atas bukti yang sama dengan hasil uji acuan, lalu menilai versi perbaikan. Untuk menguji pengaruh komentar, penulis memeriksa proyek dengan dan tanpa komentar manipulatif saat penyaring aktif dan nonaktif. Penyaring hanya mengubah salinan kode yang dibaca _Triage Agent_.
 #pagebreak()
-#judul[Lampiran C. Rancangan Alur Sistem] <alur>
+#judul[Lampiran B. Rancangan Alur Sistem] <alur>
 #let node(body) = block(width: 100%, stroke: 0.6pt, inset: 6pt, align(center,body))
 #align(center)[
   #set text(size: 11pt)
@@ -73,7 +45,7 @@ Pengendali mengulangi pemeriksaan terkait paling banyak satu kali per versi. Jik
 
 Evaluator menjalankan uji acuan BaxBench di luar alur keputusan. Agen dan arbiter tidak menerima kasus uji acuan maupun hasilnya.
 #pagebreak()
-#judul[Lampiran D. Diagram Urutan Interaksi] <urutan>
+#judul[Lampiran C. Diagram Urutan Interaksi] <urutan>
 _Triage Agent_ menyatakan akses ditolak, tetapi pengguna tanpa izin menerima dokumen. Diagram berfokus pada koordinasi agen. _Test Runner_ dan validator bekerja melalui pengendali.
 
 #{
@@ -120,7 +92,7 @@ _Triage Agent_ menyatakan akses ditolak, tetapi pengguna tanpa izin menerima dok
 
 Jika bukti tetap kurang atau bertentangan setelah satu pemeriksaan ulang, arbiter menetapkan _block_ tanpa meminta perubahan kode.
 #pagebreak()
-#judul[Lampiran E. Evaluasi dan Contoh Kasus Uji] <evaluasi>
+#judul[Lampiran D. Evaluasi dan Contoh Kasus Uji] <evaluasi>
 
 *Aturan keputusan arbiter*
 
@@ -130,7 +102,7 @@ Pengendali mengulangi pemeriksaan satu kali jika bukti hilang, berasal dari vers
 + _Revise_ jika salah satu atau kedua jenis uji gagal atau masih ada temuan yang menghalangi penerimaan, selama masalah dapat diperbaiki dan batas dua perbaikan belum tercapai.
 + _Block_ jika masalah tidak dapat diperbaiki oleh sistem atau masih ada setelah dua perbaikan.
 
-#caption("E.1", "Ukuran Keberhasilan dan Biaya") <ukuran>
+#caption("D.1", "Ukuran Keberhasilan dan Biaya") <ukuran>
 #tab((32%,68%),
   [Ukuran],[Cara penilaian],
   [Penanganan bukti],[Proporsi kasus dengan tindak lanjut dan keputusan sesuai aturan dari seluruh kasus uji RQ1. Pisahkan bukti hilang dan bertentangan.],
@@ -146,38 +118,3 @@ Pengendali mengulangi pemeriksaan satu kali jika bukti hilang, berasal dari vers
 Laporkan jumlah kasus tiap kelompok. Jika penyebut nol, ukuran tidak terdefinisi. Pisahkan kegagalan lingkungan dan hasil acuan yang tidak lengkap dari kegagalan aplikasi. Kelulusan terbatas pada cakupan uji acuan.
 
 *Contoh kasus.* Jika perbaikan menolak semua akses, uji akses tanpa izin lulus tetapi uji pemilik gagal. Keputusan _pass_ pada versi ini merupakan kesalahan penerimaan.
-#pagebreak()
-#judul[Lampiran F. Jadwal Pelaksanaan] <waktu>
-#caption("F.1", "Jadwal Pelaksanaan Tugas Akhir") <jadwal>
-#tab((8%, 35%, 36%, 21%),
-  [No.], [Kegiatan], [Luaran], [Waktu],
-  [1], [Penyempurnaan kajian pustaka dan rancangan penelitian], [Rumusan masalah, rancangan eksperimen, dan ukuran evaluasi], [Januari 2027],
-  [2], [Studi kelayakan skenario BaxBench untuk Flask], [Skenario utama dan cadangan serta kriteria pemilihan], [Februari 2027],
-  [3], [Penyiapan aplikasi dan pemisahan pengujian], [Proyek awal, uji internal, dan evaluator acuan terpisah], [Februari 2027],
-  [4], [Integrasi pemindai, _Test Runner_, validator, dan arbiter], [Format bukti, aturan keputusan, dan catatan pemeriksaan], [Maret 2027],
-  [5], [Implementasi ketiga agen, koordinasi, penyaring komentar, dan perbaikan], [Prototipe sistem multi-agen dan tiga konfigurasi pembanding], [April 2027],
-  [6], [Integrasi dan uji awal pada data pengembangan], [Versi alat, konfigurasi model, jumlah pengulangan, dan batas biaya], [Mei 2027],
-  [7], [RQ1 — Pemisahan dan penggabungan tugas _Triage Agent_ dan _Tester Agent_], [Tindak lanjut dan keputusan saat bukti tidak lengkap atau bertentangan], [Juni 2027],
-  [8], [RQ2 — Perbandingan empat konfigurasi sebelum perbaikan], [Tingkat kesalahan penerimaan dan penolakan, jumlah token, dan durasi], [Juni 2027],
-  [9], [RQ3 — Verifikasi keluaran agen dan pengujian ulang aplikasi], [Perbandingan rekomendasi _Triage Agent_ dan keputusan arbiter, pengaruh komentar, keberhasilan perbaikan, dan regresi fungsi], [Juli 2027],
-  [10], [Analisis hasil ketiga eksperimen], [Jawaban atas setiap rumusan masalah dan batasan hasil], [Juli 2027],
-  [11], [Penulisan dan revisi laporan], [Naskah dan dokumentasi eksperimen], [Jan–Agu 2027],
-  [12], [Penyelesaian laporan dan persiapan sidang], [Laporan akhir dan bahan presentasi], [Agustus 2027],
-)
-
-#pagebreak()
-#judul[Lampiran G. Risiko dan Mitigasi] <mitigasi>
-Penilaian peluang dan dampak bersifat sementara. Penulis akan meninjaunya kembali setelah studi kelayakan.
-
-#caption("G.1", "Risiko dan Rencana Mitigasi") <risiko>
-#tab((7%, 24%, 13%, 13%, 13%, 30%),
-  [No.], [Risiko], [Kategori], [Peluang], [Dampak], [Mitigasi],
-  [1], [Aplikasi gagal dibangun atau dijalankan.], [Teknis], [Tinggi], [Tinggi], [Uji lingkungan tiap skenario. Catat penyebab dan jumlah kegagalan.],
-  [2], [Acuan keliru atau skenario tumpang tindih.], [Metode], [Sedang], [Tinggi], [Periksa acuan, pisahkan data per skenario, dan batasi akses ke uji acuan.],
-  [3], [Bukti kedaluwarsa atau tidak lengkap.], [Teknis], [Sedang], [Tinggi], [Periksa versi dan kelengkapan bukti. Ulangi pemeriksaan satu kali.],
-  [4], [Biaya melebihi anggaran atau layanan terputus.], [Operasi], [Sedang], [Tinggi], [Perkirakan biaya saat uji awal, batasi token, dan simpan hasil tiap aplikasi.],
-  [5], [Perbaikan berulang atau menghilangkan fungsi.], [Teknis], [Sedang], [Tinggi], [Batasi perbaikan hingga dua kali. Uji kembali fungsi dan keamanan tiap versi.],
-  [6], [Keluaran agen berbeda antarpercobaan.], [Metode], [Tinggi], [Sedang], [Ulangi percobaan dengan konfigurasi yang sama dan laporkan variasi hasil.],
-  [7], [Terlalu sedikit aplikasi yang dapat dinilai.], [Metode], [Sedang], [Tinggi], [Tetapkan kriteria dan skenario cadangan sebelum eksperimen utama.],
-  [8], [Arbiter menerima keluaran agen yang keliru.], [Teknis], [Sedang], [Tinggi], [Uji aturan dengan bukti keliru atau bertentangan. Laporkan semua kesalahan pada eksperimen utama.],
-)

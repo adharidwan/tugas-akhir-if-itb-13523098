@@ -10,7 +10,7 @@ Sistem perlu menentukan siapa yang melengkapi bukti dan kapan temuan cukup kuat 
 
 Penelitian ini menggunakan tiga konfigurasi pembanding. Kondisi tanpa pemeriksaan menunjukkan akibat menerima semua aplikasi. SAST mendeteksi pola kelemahan dalam kode. Penambahan _Triage Agent_ memungkinkan penelaahan konteks setiap peringatan. Ketiga konfigurasi tersebut belum menggunakan hasil eksekusi aplikasi untuk menentukan penerimaan.
 
-Penulis memilih sistem multi-agen agar dugaan _Triage Agent_ dapat diperiksa melalui kasus uji yang diusulkan _Tester Agent_. Penelitian ini mengukur apakah pembagian tugas tersebut memengaruhi ketepatan keputusan dan biaya pemeriksaan. Lampiran B merinci rancangan perbandingan.
+Penulis memilih sistem multi-agen agar dugaan _Triage Agent_ dapat diperiksa melalui kasus uji yang diusulkan _Tester Agent_. Penelitian ini mengukur apakah pembagian tugas tersebut memengaruhi ketepatan keputusan dan biaya pemeriksaan. Lampiran A merangkum konfigurasi pembanding.
 
 == Deskripsi Umum Solusi
 
@@ -24,10 +24,10 @@ Jika hasil wajib hilang atau berasal dari versi lain, pengendali menjadwalkan ul
 
 Arbiter hanya mengesampingkan peringatan jika bukti mendukung alasan _Triage Agent_. Arbiter menerima aplikasi (_pass_) jika semua pemeriksaan wajib selesai, uji fungsi dan keamanan lulus, serta tidak ada temuan yang menghalangi penerimaan.
 
-Untuk masalah yang dapat diperbaiki, arbiter meminta perubahan kode (_revise_) hingga dua kali. Setiap versi baru menjalani seluruh pemeriksaan di lingkungan bersih. Arbiter menahan aplikasi jika masalah tidak dapat diperbaiki atau tetap ada setelah dua perbaikan. Sistem menyimpan versi akhir, keputusan, dan bukti pendukung. Lampiran C dan D menggambarkan alur dan interaksi antarkomponen.
+Untuk masalah yang dapat diperbaiki, arbiter meminta perubahan kode (_revise_) hingga dua kali. Setiap versi baru menjalani seluruh pemeriksaan di lingkungan bersih. Arbiter menahan aplikasi jika masalah tidak dapat diperbaiki atau tetap ada setelah dua perbaikan. Sistem menyimpan versi akhir, keputusan, dan bukti pendukung. Lampiran B dan C menggambarkan alur dan interaksi antarkomponen.
 
 == Alur Pengembangan dan Kakas
 
 Penulis akan mengintegrasikan pemindai, _Test Runner_, dan validator melalui pengendali berbasis Python, kemudian menambahkan ketiga agen dan arbiter. Aturan keputusan disimpan dalam berkas YAML.
 
-Evaluasi mencakup penanganan bukti oleh agen, perbandingan kesalahan keputusan dan biaya sebelum perbaikan, serta verifikasi keluaran agen. Evaluator terpisah menjalankan uji acuan BaxBench pada versi awal dan akhir. Lampiran E memuat aturan keputusan dan ukuran evaluasi.
+Evaluasi mencakup penanganan bukti oleh agen, perbandingan kesalahan keputusan dan biaya sebelum perbaikan, serta verifikasi keluaran agen. Evaluator terpisah menjalankan uji acuan BaxBench pada versi awal dan akhir. Lampiran D memuat aturan keputusan dan ukuran evaluasi.

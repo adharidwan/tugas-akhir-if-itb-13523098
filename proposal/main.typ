@@ -1,4 +1,4 @@
-#let judul = "Perancangan dan Implementasi Multi-Agent Security Gate dengan Evidence-Based Arbiter untuk Verifikasi Keamanan Aplikasi Backend Hasil Large Language Model"
+#let judul = "Perancangan dan Implementasi Multi-Agent Security Gate dengan Evidence-Based Arbiter untuk Verifikasi Keamanan Kode Hasil Large Language Model"
 #set document(title: judul, author: "Muhammad Adha Ridwan")
 #set page(paper: "a4", margin: (left: 4cm, right: 3cm, top: 3cm, bottom: 4cm))
 #set text(font: "Times New Roman", size: 12pt, lang: "id")
@@ -67,6 +67,7 @@
 #context {
   set text(size: 10.8pt)
   set par(leading: 3pt, spacing: 3pt)
+  pad(bottom: 3pt, row([*DAFTAR ISTILAH*], <istilah>))
   for h in query(heading).filter(h => h.numbering != none) {
     let loc = h.location()
     let num = numbering("I.1.1", ..counter(heading).at(loc))
@@ -76,20 +77,19 @@
 }
 #pagebreak()
 #front("DAFTAR LAMPIRAN")
-#row([Lampiran A. Perbandingan Penelitian Terdahulu], <studi>)
-#row([Lampiran B. Analisis Alternatif Solusi], <alternatif>)
-#row([Lampiran C. Rancangan Alur Sistem], <alur>)
-#row([Lampiran D. Diagram Urutan Interaksi], <urutan>)
-#row([Lampiran E. Evaluasi dan Contoh Kasus Uji], <evaluasi>)
-#row([Lampiran F. Jadwal Pelaksanaan], <waktu>)
-#row([Lampiran G. Risiko dan Mitigasi], <mitigasi>)
+#row([Lampiran A. Analisis Alternatif Solusi], <alternatif>)
+#row([Lampiran B. Rancangan Alur Sistem], <alur>)
+#row([Lampiran C. Diagram Urutan Interaksi], <urutan>)
+#row([Lampiran D. Evaluasi dan Contoh Kasus Uji], <evaluasi>)
 #pagebreak()
 #front("DAFTAR TABEL")
-#row([Tabel A.1. Ruang Lingkup dan Usulan Pengembangan], <komparasi>)
-#row([Tabel B.1. Perbandingan Alternatif Solusi], <banding>)
-#row([Tabel E.1. Ukuran Keberhasilan dan Biaya], <ukuran>)
-#row([Tabel F.1. Jadwal Pelaksanaan Tugas Akhir], <jadwal>)
-#row([Tabel G.1. Risiko dan Rencana Mitigasi], <risiko>)
+#row([Tabel II.1. Ruang Lingkup dan Usulan Pengembangan], <komparasi>)
+#row([Tabel IV.1. Jadwal Pelaksanaan Tugas Akhir Bagian 1], <jadwal>)
+#row([Tabel IV.2. Jadwal Pelaksanaan Tugas Akhir Bagian 2], <jadwal-lanjutan>)
+#row([Tabel IV.3. Jadwal Pelaksanaan Tugas Akhir Bagian 3], <jadwal-sempro>)
+#row([Tabel IV.4. Risiko, dampak, dan mitigasi], <risiko>)
+#row([Tabel A.1. Perbandingan Alternatif Solusi], <banding>)
+#row([Tabel D.1. Ukuran Keberhasilan dan Biaya], <ukuran>)
 #pagebreak()
 #front("DAFTAR SINGKATAN")
 #table(columns: (20%, 65%, 15%), stroke: none, inset: 5pt,
@@ -98,8 +98,33 @@
   [LLM], [Large Language Model], [I.1],
   [OWASP], [Open Worldwide Application Security Project], [II.2],
   [SAST], [Static Application Security Testing], [I.1],
+  [SDLC], [Software Development Life Cycle], [I.5],
   [YAML], [YAML Ain’t Markup Language], [III.4],
 )
+#pagebreak()
+#front("DAFTAR ISTILAH") <istilah>
+#[
+  #set par(leading: 4pt)
+  #table(
+    columns: (32%, 68%), stroke: none, inset: (x: 4pt, y: 5pt),
+    table.header([*Istilah*], [*Pengertian*]),
+    [Arbiter], [Komponen yang menilai bukti berdasarkan aturan untuk menerima aplikasi, meminta perbaikan, atau menahan aplikasi.],
+    [BaxBench], [Kumpulan skenario dan uji acuan untuk menilai fungsi dan keamanan aplikasi _backend_ hasil LLM.],
+    [_Block_], [Keputusan untuk menahan aplikasi dan menghentikan perbaikan otomatis.],
+    [Bukti bertentangan], [Penilaian agen dan hasil uji memberikan kesimpulan berbeda untuk kondisi dan versi aplikasi yang sama.],
+    [Bukti tidak lengkap], [Hasil wajib belum tersedia untuk versi yang diperiksa atau pengujian belum mencakup kondisi yang dinilai.],
+    [_Multi-Agent Security Gate_], [Sistem yang melibatkan beberapa agen untuk memeriksa aplikasi dan menentukan apakah aplikasi memenuhi syarat penerimaan.],
+    [_Pass_], [Keputusan untuk menerima versi aplikasi yang memenuhi seluruh syarat pemeriksaan.],
+    [_Repair Agent_], [Agen yang memperbaiki kode atas permintaan arbiter.],
+    [_Revise_], [Keputusan untuk meminta perbaikan kode sebelum sistem memeriksa versi baru.],
+    [_Test Runner_], [Komponen yang menjalankan uji wajib dan kasus uji usulan agen dalam lingkungan terisolasi.],
+    [_Tester Agent_], [Agen yang mengusulkan kasus uji untuk memeriksa kondisi yang mendasari suatu temuan.],
+    [_Triage Agent_], [Agen yang menelaah peringatan SAST dan menjelaskan kondisi yang dapat memicu masalah.],
+    [Uji acuan], [Uji BaxBench yang dijalankan evaluator secara terpisah untuk menilai ketepatan keputusan sistem dan hasil perbaikan.],
+    [Uji internal], [Uji yang digunakan sistem untuk memeriksa aplikasi berdasarkan spesifikasi API dan kebijakan keamanan.],
+    [Validator], [Komponen yang memeriksa kelengkapan hasil wajib dan kesesuaiannya dengan versi aplikasi yang dinilai.],
+  )
+]
 #pagebreak()
 #set par(justify: true, first-line-indent: (amount: 1.27cm, all: true), leading: 0.83em, spacing: 0.92em)
 #set enum(indent: 0pt, body-indent: 0.6em)

@@ -1,3 +1,5 @@
+#import "tabel.typ": tab, caption
+
 = KAJIAN PUSTAKA
 
 == Keamanan Aplikasi Hasil LLM
@@ -72,7 +74,7 @@ Biaya penggunaan model diukur melalui jumlah token, sedangkan waktu pemeriksaan 
 
 BaxBench menyediakan 392 tugas pembuatan aplikasi _backend_ beserta pengujian fungsi dan keamanan #cite(<vero2025baxbench>). Penelitian ini menggunakan sebagian skenario BaxBench untuk mengevaluasi aplikasi yang sudah dihasilkan oleh LLM. Pengujian internal memandu pemeriksaan dan perbaikan. Evaluator terpisah menjalankan uji acuan BaxBench tanpa memberikan kasus uji maupun hasilnya kepada agen dan arbiter.
 
-Hasil acuan pada versi awal digunakan untuk menilai keputusan penerimaan. Pada versi akhir, hasil acuan menunjukkan apakah aplikasi yang semula gagal uji keamanan kemudian lulus seluruh pengujian. Regresi fungsi dinilai pada aplikasi yang semula lulus uji fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran E merinci ukuran evaluasi.
+Hasil acuan pada versi awal digunakan untuk menilai keputusan penerimaan. Pada versi akhir, hasil acuan menunjukkan apakah aplikasi yang semula gagal uji keamanan kemudian lulus seluruh pengujian. Regresi fungsi dinilai pada aplikasi yang semula lulus uji fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran D merinci ukuran evaluasi.
 
 == Penelitian Terkait
 
@@ -80,4 +82,31 @@ AutoSafeCoder membagi tugas pengembangan dan pengujian #cite(<bab2-22>), sedangk
 
 QASecClaw mengukur dampak triase #cite(<bab2-05>) dan Evident memeriksa dasar untuk mengesampingkan peringatan #cite(<li2026evident>). Penelitian ini menelusuri dampak penilaian tersebut hingga keputusan penerimaan aplikasi serta membandingkan tingkat kesalahan dan biaya pemeriksaan.
 
-Seperti pada CodeSecEval, uji fungsi dan keamanan diterapkan pada tugas yang sama #cite(<bab2-14>). Penelitian ini mengaitkan hasil kedua uji pada aplikasi yang diperbaiki dengan bukti yang digunakan arbiter. Lampiran A membandingkan sepuluh penelitian terdahulu.
+Seperti pada CodeSecEval, uji fungsi dan keamanan diterapkan pada tugas yang sama #cite(<bab2-14>). Penelitian ini mengaitkan hasil kedua uji pada aplikasi yang diperbaiki dengan bukti yang digunakan arbiter. Tabel II.1 merangkum pendekatan, batas evaluasi, dan relevansi sepuluh penelitian terdahulu.
+
+#caption("II.1", "Ruang Lingkup dan Usulan Pengembangan") <komparasi>
+#tab((25%, 36%, 39%),
+  [Penelitian], [Pendekatan dan batas evaluasi], [Pengembangan yang diusulkan],
+  [AutoSafeCoder #cite(<bab2-22>)], [Fungsi dan keamanan dinilai pada dua kumpulan tugas berbeda.], [Menilai fungsi dan keamanan pada versi aplikasi yang sama setelah setiap perbaikan.],
+  [SecAwareCoder #cite(<bab2-14>)], [Uji eksekusi memandu perbaikan. Cakupan bergantung pada kasus uji.], [Menentukan tindak lanjut jika hasil uji wajib belum tersedia atau bertentangan dengan bukti lain.],
+  [Multi-LLMSecCodeEval #cite(<bab2-28>)], [Analisis statis menjadi acuan utama keamanan pada sepuluh alur.], [Menambahkan uji eksekusi sebagai syarat penerimaan versi hasil perbaikan.],
+  [QASecClaw #cite(<bab2-05>)], [Penyaringan temuan Semgrep mengurangi peringatan salah sekaligus menyisihkan sebagian temuan benar.], [Membatasi kewenangan _Triage Agent_ dan mengukur aplikasi rentan yang lolos setelah triase.],
+  [ReasonVul #cite(<bab2-25>)], [Konflik setelah batas debat berakhir dengan label tidak rentan.], [Memeriksa ulang bukti dan menahan aplikasi jika pertentangan bukti belum terselesaikan.],
+  [VulTrial #cite(<bab2-38>)], [Panel LLM menilai validitas dan tindakan atas temuan.], [Menerapkan aturan program, menjalankan perbaikan, dan menguji ulang hasilnya.],
+  [Refute-or-Promote #cite(<bab2-01>)], [Konfirmasi empiris menyaring kandidat sebelum pelaporan. Cakupan deteksi belum diukur.], [Mengukur kesalahan penerimaan dan penolakan aplikasi berdasarkan uji acuan.],
+  [Evident #cite(<li2026evident>)], [Analisis formal menilai peringatan dalam konteks yang divalidasi.], [Memeriksa kelengkapan bukti lintas pemeriksaan sebelum menerima satu versi aplikasi.],
+  [Beyond QASecClaw #cite(<almamun2026beyond>)], [Kesesuaian bukti dikaji pada percobaan Java terpisah.], [Menguji pengaruh bukti lama dan hasil yang hilang sepanjang siklus perbaikan.],
+  [Thornton #cite(<bab2-34>)], [Efek komentar diukur pada deteksi agen penilai untuk sampel rentan.], [Menilai perubahan keputusan akhir pada aplikasi dengan dan tanpa penyaring komentar.],
+)
+
+
+#pagebreak()
+=== Sintesis Penelitian Terdahulu
+
+Studi dalam Tabel II.1 menilai hasil pada satuan yang berbeda. QASecClaw menilai pengurangan peringatan keliru, sedangkan Evident memeriksa dasar untuk menyisihkan peringatan tertentu. Kedua hasil tersebut relevan untuk triase. Untuk menentukan penerimaan aplikasi, penelitian ini juga mempertimbangkan hasil uji fungsi dan keamanan serta kelengkapan bukti pada versi yang diperiksa.
+
+ReasonVul dan VulTrial menunjukkan cara menggunakan beberapa sudut pandang untuk menilai kode. Penelitian ini membatasi persoalan koordinasi pada keadaan yang memerlukan tindak lanjut, seperti hasil uji yang belum tersedia atau penilaian yang bertentangan dengan hasil pemeriksaan. Perbandingan antara pemisahan dan penggabungan peran menguji apakah pembagian tugas membantu sistem menangani keadaan tersebut.
+
+Penelitian seperti AutoSafeCoder dan SecAwareCoder mengaitkan pemeriksaan dengan perbaikan kode. Pada tugas akhir ini, setiap perubahan menghasilkan versi aplikasi yang harus diperiksa kembali. Penelitian menilai apakah hasil perbaikan memenuhi uji keamanan dan apakah fungsi yang sebelumnya berjalan tetap tersedia. Hasil uji pada versi awal digunakan sebagai pembanding untuk menilai perubahan tersebut.
+
+Dengan demikian, penelitian ini berfokus pada dasar penerimaan aplikasi di sepanjang proses pemeriksaan dan perbaikan. Evaluasi menghubungkan tiga aspek, yaitu penanganan bukti oleh agen, kesalahan keputusan serta biaya pemeriksaan, dan hasil verifikasi keluaran agen. Kesimpulan evaluasi dibatasi pada aplikasi dan kebutuhan yang tercakup dalam skenario yang diuji.

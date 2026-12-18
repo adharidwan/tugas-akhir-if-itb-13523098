@@ -30,7 +30,7 @@ Untuk menilai manfaat dan biaya sistem, penelitian ini menggunakan tiga konfigur
 
 == Tujuan dan Ukuran Keberhasilan
 
-Penelitian ini bertujuan merancang pembagian tugas antaragen dan mekanisme verifikasi keluaran agen dalam pengujian aplikasi backend hasil LLM. Penulis membandingkan tingkat kesalahan penerimaan dan penolakan serta biaya pemeriksaan pada versi awal aplikasi. Setelah perbaikan, penulis menilai apakah kerentanan teratasi dan fungsi aplikasi tetap berjalan. Pengaruh komentar manipulatif diuji sebagai bagian dari evaluasi verifikasi keluaran agen. Lampiran E memuat ukuran evaluasi.
+Penelitian ini bertujuan merancang pembagian tugas antaragen dan mekanisme verifikasi keluaran agen dalam pengujian aplikasi backend hasil LLM. Penulis membandingkan tingkat kesalahan penerimaan dan penolakan serta biaya pemeriksaan pada versi awal aplikasi. Setelah perbaikan, penulis menilai apakah kerentanan teratasi dan fungsi aplikasi tetap berjalan. Pengaruh komentar manipulatif diuji sebagai bagian dari evaluasi verifikasi keluaran agen. Lampiran D memuat ukuran evaluasi.
 
 == Batasan Masalah
 
@@ -39,8 +39,17 @@ Penelitian ini bertujuan merancang pembagian tugas antaragen dan mekanisme verif
 + Sistem dapat memperbaiki kode hingga dua kali. Peninjauan oleh manusia berada di luar eksperimen.
 + Pengujian menggunakan komentar manipulatif yang tidak mengubah perilaku program. Aturan keputusan dan hasil alat berada di luar jangkauan penulis komentar.
 
+#pagebreak()
 == Metodologi
 
-Penulis memilih skenario BaxBench dan memisahkan skenario pengembangan dari skenario evaluasi. LLM menghasilkan aplikasi sebagai bahan eksperimen. Penulis menyimpan setiap versi awal agar seluruh metode memeriksa aplikasi yang sama.
+Penulis menggunakan siklus hidup pengembangan perangkat lunak (_Software Development Life Cycle_, SDLC) sebagai kerangka pengembangan sistem. Pengembangan dilakukan secara bertahap dan iteratif. Penulis menguji setiap komponen yang telah diimplementasikan dan menggunakan hasil pengujian untuk memperbaiki rancangan serta implementasi sistem. Setelah sistem terintegrasi, penulis melakukan eksperimen untuk mengevaluasi ketepatan keputusan dan biaya pemeriksaan.
 
-Sistem menggunakan pengujian internal yang disusun dari spesifikasi API dan kebijakan keamanan. Evaluator terpisah menjalankan uji acuan BaxBench pada aplikasi awal dan hasil perbaikan. Agen dan arbiter tidak memiliki akses ke uji acuan maupun hasilnya. Lampiran B merinci rancangan eksperimen.
+Pelaksanaan Tugas Akhir mencakup tujuh tahap berikut.
+
++ *Analisis kebutuhan.* Penulis mengidentifikasi kebutuhan fungsional dan keamanan sistem, menetapkan kriteria penerimaan aplikasi, serta memilih skenario BaxBench untuk pengembangan dan evaluasi.
++ *Perancangan sistem dan evaluasi.* Penulis merancang arsitektur sistem, pembagian tugas antaragen, mekanisme verifikasi bukti, dan aturan keputusan arbiter. Penulis juga menentukan konfigurasi pembanding dan ukuran keberhasilan.
++ *Implementasi sistem.* Penulis mengembangkan dan mengintegrasikan pemindai kode, _Triage Agent_, _Tester Agent_, _Repair Agent_, _Test Runner_, validator, dan arbiter.
++ *Pengujian dan perbaikan sistem.* Penulis menguji alur pemeriksaan, penanganan bukti, dan perbaikan kode pada skenario pengembangan. Hasil pengujian digunakan untuk memperbaiki sistem dan menetapkan konfigurasi eksperimen.
++ *Pelaksanaan eksperimen.* Penulis menguji pembagian tugas antaragen, membandingkan sistem dengan ketiga konfigurasi pembanding, serta menguji mekanisme verifikasi keluaran agen. Evaluator menjalankan uji acuan BaxBench secara terpisah.
++ *Analisis hasil.* Penulis menganalisis penanganan bukti yang tidak lengkap atau bertentangan, tingkat kesalahan penerimaan dan penolakan aplikasi, biaya pemeriksaan, serta keberhasilan perbaikan kode.
++ *Dokumentasi dan penyusunan laporan.* Penulis mendokumentasikan rancangan dan implementasi sistem, menyusun laporan Tugas Akhir yang memuat hasil eksperimen dan keterbatasan penelitian, serta menyiapkan materi sidang.
