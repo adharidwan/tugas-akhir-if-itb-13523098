@@ -74,7 +74,7 @@ Dalam penelitian ini, biaya pemeriksaan dinyatakan dalam jumlah token dan waktu 
 
 BaxBench mencakup 392 tugas dari kombinasi 28 skenario dan 14 kerangka kerja #cite(<vero2025baxbench>). Penelitian ini menggunakan sebagian skenario dengan Flask. Penulis menyusun uji internal dari spesifikasi API dan kebutuhan skenario tanpa menyalin uji acuan. Evaluator menjalankan uji acuan secara terpisah. Agen dan arbiter tidak menerima kasus maupun hasil uji acuan.
 
-Hasil acuan pada versi awal digunakan untuk menilai keputusan penerimaan. Pada versi akhir, hasil acuan menunjukkan apakah aplikasi yang semula gagal uji keamanan kemudian lulus seluruh pengujian. Regresi fungsi dinilai pada aplikasi yang semula lulus uji fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran E merinci ukuran evaluasi.
+Evaluator hanya menguji versi awal dan akhir dengan BaxBench. Versi akhir adalah versi terakhir saat sistem menetapkan _pass_ atau _block_. Jika kode tidak berubah, evaluator menggunakan hasil uji acuan versi awal. Perbandingan kedua versi menunjukkan keberhasilan perbaikan dan regresi fungsi. Kesimpulan tentang keamanan dan fungsi aplikasi dibatasi pada cakupan kasus uji yang tersedia. Lampiran E merinci ukuran evaluasi.
 
 == Penelitian Terkait
 
@@ -84,7 +84,7 @@ Penelitian terkait mencakup pembagian tugas, penilaian temuan, serta verifikasi 
 #caption("II.1", "Ruang Lingkup dan Usulan Pengembangan") <komparasi>
 #tab((25%, 36%, 39%),
   [Penelitian], [Pendekatan dan batas evaluasi], [Pengembangan yang diusulkan],
-  [AutoSafeCoder #cite(<bab2-22>)], [Fungsi dan keamanan dinilai pada dua kumpulan tugas berbeda.], [Menilai fungsi dan keamanan pada versi aplikasi yang sama setelah setiap perbaikan.],
+  [AutoSafeCoder #cite(<bab2-22>)], [Fungsi dan keamanan dinilai pada dua kumpulan tugas berbeda.], [Menjalankan uji internal fungsi dan keamanan pada versi yang sama setelah setiap perbaikan.],
   [SecAwareCoder #cite(<bab2-14>)], [Uji eksekusi memandu perbaikan. Cakupan bergantung pada kasus uji.], [Menentukan tindak lanjut jika hasil uji wajib belum tersedia atau bertentangan dengan bukti lain.],
   [Multi-LLMSecCodeEval #cite(<bab2-28>)], [Analisis statis menjadi acuan utama keamanan pada sepuluh alur.], [Menambahkan uji eksekusi sebagai syarat penerimaan versi hasil perbaikan.],
   [QASecClaw #cite(<bab2-05>)], [Penyaringan temuan Semgrep mengurangi peringatan salah sekaligus menyisihkan sebagian temuan benar.], [Membatasi kewenangan _Triage Agent_ dan mengukur aplikasi rentan yang lolos setelah triase.],
@@ -100,7 +100,7 @@ Penelitian terkait mencakup pembagian tugas, penilaian temuan, serta verifikasi 
 #pagebreak()
 === Sintesis Penelitian Terdahulu
 
-Penelitian pada Tabel II.1 membahas tiga persoalan yang saling berkaitan. Pertama, ReasonVul dan VulTrial menggunakan beberapa sudut pandang untuk menilai temuan. Dalam pengujian aplikasi, perbedaan penilaian perlu dibedakan dari kekurangan bukti. Jika pengujian hanya mencakup pemilik dokumen, agen penguji perlu melengkapi kasus uji. Jika pengguna tanpa izin menerima dokumen meskipun agen penelaah menyatakan akses ditolak, kedua agen perlu meninjau kondisi yang sama. Penelitian ini mengkaji pembagian tugas dan ketepatan tindak lanjut pada kedua keadaan tersebut.
+Penelitian pada Tabel II.1 membahas tiga persoalan yang saling berkaitan. Pertama, ReasonVul dan VulTrial menggunakan beberapa sudut pandang untuk menilai temuan. Dalam pengujian aplikasi, perbedaan penilaian perlu dibedakan dari kekurangan bukti. Jika pengujian hanya mencakup pemilik dokumen, _Tester Agent_ perlu melengkapi kasus uji. Jika pengguna tanpa izin menerima dokumen meskipun _Triage Agent_ menyatakan akses ditolak, kedua agen perlu meninjau kondisi yang sama. Penelitian ini mengkaji pembagian tugas dan ketepatan tindak lanjut pada kedua keadaan tersebut.
 
 Kedua, QASecClaw mengukur pengurangan peringatan keliru, sedangkan Evident memeriksa dasar untuk menyisihkan peringatan. Berkurangnya jumlah peringatan belum menunjukkan berapa banyak aplikasi yang keliru diterima atau ditolak. Karena itu, penulis membandingkan keputusan sistem multi-agen dan tiga konfigurasi pembanding terhadap hasil uji acuan pada versi awal yang sama. Jumlah token dan waktu pemeriksaan menunjukkan biaya untuk mencapai setiap keputusan.
 

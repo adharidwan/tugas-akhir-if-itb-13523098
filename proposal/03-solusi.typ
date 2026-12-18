@@ -24,10 +24,10 @@ Jika hasil wajib hilang atau berasal dari versi lain, pengendali mengulangi peme
 
 Arbiter hanya mengesampingkan peringatan jika bukti mendukung alasan _Triage Agent_. Arbiter menerima aplikasi (_pass_) jika semua pemeriksaan wajib selesai, uji fungsi dan keamanan lulus, serta tidak ada temuan yang menghalangi penerimaan.
 
-Untuk masalah yang dapat diperbaiki, arbiter meminta perubahan kode (_revise_) hingga dua kali. Setiap versi baru menjalani seluruh pemeriksaan di lingkungan bersih. Arbiter menahan aplikasi jika masalah tidak dapat diperbaiki atau tetap ada setelah dua perbaikan. Sistem menyimpan versi akhir, keputusan, dan bukti pendukung. Lampiran B, C, dan D memuat diagram komponen, aktivitas, dan urutan interaksi.
+Arbiter meminta perbaikan (_revise_) jika bukti mengonfirmasi pelanggaran kebutuhan tertentu, perubahan terbatas pada kode sumber yang diizinkan, dan jumlah perbaikan kurang dari dua. Setiap versi baru menjalani pemeriksaan internal di lingkungan bersih. Arbiter menetapkan _block_ jika perbaikan berada di luar cakupan atau pelanggaran masih ditemukan setelah dua perbaikan. Sistem menyimpan versi akhir, keputusan, dan bukti pendukung. Lampiran B, C, dan D memuat diagram komponen, aktivitas, dan urutan interaksi. Tabel E.1 merinci aturan keputusan.
 
 == Alur Pengembangan dan Kakas
 
 Penulis akan mengintegrasikan pemindai, _Test Runner_, dan validator melalui pengendali berbasis Python, kemudian menambahkan ketiga agen dan arbiter. Aturan keputusan disimpan dalam berkas YAML.
 
-Evaluator terpisah menjalankan uji acuan BaxBench pada versi awal dan akhir. Penulis membandingkan keputusan awal, jumlah token, serta waktu pemeriksaan sebelum perubahan kode. Lampiran E memuat aturan keputusan dan ukuran evaluasi.
+Evaluator terpisah menjalankan uji acuan BaxBench hanya pada versi awal dan akhir. Penulis membandingkan keputusan awal, jumlah token, serta waktu pemeriksaan sebelum perubahan kode. Lampiran E memuat aturan keputusan dan ukuran evaluasi.

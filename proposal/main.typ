@@ -91,7 +91,8 @@
 #row([Tabel IV.4. Risiko, dampak, dan mitigasi], <risiko>)
 #row([Tabel A.1. Perbandingan Alternatif Solusi], <banding>)
 #row([Tabel A.2. Rancangan Eksperimen], <eksperimen>)
-#row([Tabel E.1. Ukuran Keberhasilan dan Biaya], <ukuran>)
+#row([Tabel E.1. Aturan Keputusan Arbiter], <aturan-arbiter>)
+#row([Tabel E.2. Ukuran Keberhasilan dan Biaya], <ukuran>)
 #pagebreak()
 #front("DAFTAR SINGKATAN")
 #table(columns: (20%, 65%, 15%), stroke: none, inset: 5pt,
@@ -117,7 +118,7 @@
     [Bukti tidak lengkap], [Hasil wajib belum tersedia untuk versi yang diperiksa atau pengujian belum mencakup kondisi yang dinilai.],
     [_Multi-Agent Security Gate_], [Sistem yang melibatkan beberapa agen untuk memeriksa aplikasi dan menentukan apakah aplikasi memenuhi syarat penerimaan.],
     [_Pass_], [Keputusan untuk menerima versi aplikasi yang memenuhi seluruh syarat pemeriksaan.],
-    [_Repair Agent_], [Agen yang memperbaiki kode atas permintaan arbiter.],
+    [_Repair Agent_], [Agen yang hanya boleh mengubah kode sumber aplikasi atas permintaan arbiter.],
     [_Revise_], [Keputusan untuk meminta perbaikan kode sebelum sistem memeriksa versi baru.],
     [_Test Runner_], [Komponen yang menjalankan uji wajib dan kasus uji usulan agen dalam lingkungan terisolasi.],
     [_Tester Agent_], [Agen yang mengusulkan kasus uji untuk memeriksa kondisi yang mendasari suatu temuan.],

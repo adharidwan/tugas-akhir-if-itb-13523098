@@ -108,7 +108,7 @@ Tabel IV.4 merangkum risiko selama implementasi dan evaluasi sistem, dampak seti
   [Perkirakan kebutuhan token dari uji awal dan simpan hasil setiap percobaan.],
   [Perbaikan berulang atau merusak fungsi.],
   [Masalah tetap ada atau fungsi yang semula berjalan gagal.],
-  [Batasi perbaikan hingga dua kali. Uji fungsi dan keamanan setiap versi.],
+  [Batasi perbaikan hingga dua kali. Jalankan uji internal pada setiap versi.],
   [Keluaran agen berbeda antarpercobaan.],
   [Keputusan untuk aplikasi yang sama dapat berubah.],
   [Ulangi percobaan dengan konfigurasi yang sama dan laporkan variasinya.],
