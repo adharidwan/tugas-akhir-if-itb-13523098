@@ -1,16 +1,16 @@
 = KAJIAN PUSTAKA
 
-== Keamanan Kode Hasil LLM
+== Keamanan Aplikasi Hasil LLM
 
 Uji fungsi memeriksa apakah program memberikan hasil yang diminta. Uji keamanan memeriksa apakah program mematuhi batasan yang ditetapkan, termasuk saat menerima masukan di luar kondisi normal. Spesifikasi program menjadi dasar pemilihan kedua jenis uji #cite(<black2021verification>).
 
 Hasil pengukuran keamanan bergantung pada jenis tugas, bahasa pemrograman, dan alat yang digunakan. CyberSecEval mengukur kecenderungan model menghasilkan kode rentan pada tugas tertentu #cite(<bab2-07>). Studi pada percakapan pengembang menggunakan potongan kode dengan konteks yang beragam #cite(<bab2-06>) #cite(<bab2-15>). Perbedaan sampel ini membatasi perbandingan langsung antarstudi.
 
-=== Sumber Tugas Pengujian
+=== Pengujian Aplikasi dengan BaxBench
 
-SecurityEval menyediakan tugas pelengkapan kode Python beserta contoh kode rentan. LLMSecEval menyediakan instruksi pembuatan kode dalam bahasa alami #cite(<bab2-31>) #cite(<bab2-35>). Keduanya mengelompokkan tugas menurut jenis kelemahan dalam CWE.
+SecurityEval dan LLMSecEval menyediakan tugas pembuatan kode #cite(<bab2-31>) #cite(<bab2-35>). Penelitian ini memerlukan aplikasi yang dapat dijalankan agar perilakunya bisa diamati melalui API.
 
-Versi SecurityEval yang ditinjau memuat 121 sampel dalam 69 kategori CWE. Dari 150 tugas LLMSecEval, 83 menggunakan Python dan mencakup 12 kategori CWE. Pemilihan sampel untuk eksperimen mempertimbangkan kategori kelemahan, kejelasan kebutuhan, dan kemampuan menjalankan uji acuan.
+BaxBench memasangkan skenario layanan dengan kerangka kerja untuk menghasilkan 392 tugas pembuatan aplikasi backend. Setiap skenario menjelaskan API yang harus disediakan. Pengujian mencakup fungsi layanan dan keamanan aplikasi saat dijalankan #cite(<vero2025baxbench>). Penelitian ini menggunakan sebagian skenario untuk menilai keputusan arbiter dan hasil perbaikan pada aplikasi yang sama.
 
 == Pemeriksaan Statis dan Penilaian Temuan
 
@@ -40,4 +40,4 @@ Komentar dalam kode dapat memuat instruksi yang ditujukan kepada agen penilai. T
 
 Studi terdahulu telah menguji perbaikan kode, penyaringan peringatan, serta kesesuaian bukti. Lampiran A membandingkan sepuluh studi berdasarkan keputusan yang diambil dan cara mengevaluasinya.
 
-Penelitian ini mengkaji keputusan penerimaan satu versi kode ketika hasil pemeriksaan wajib hilang, bertentangan, atau berasal dari versi sebelumnya. Evaluasi menelusuri apakah perubahan penilaian agen turut mengubah keputusan akhir dan apakah kode yang diperbaiki tetap memenuhi kebutuhan semula.
+Penelitian ini mengkaji keputusan penerimaan satu versi aplikasi ketika hasil pemeriksaan wajib hilang, bertentangan, atau berasal dari versi sebelumnya. Evaluasi menelusuri apakah perubahan penilaian agen turut mengubah keputusan akhir dan apakah kode yang diperbaiki tetap memenuhi kebutuhan semula.

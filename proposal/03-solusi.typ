@@ -2,11 +2,11 @@
 
 == Analisis Masalah
 
-Sistem menerima tiga masukan, yaitu kode hasil LLM, kebutuhan fungsional, dan kebutuhan keamanan. Penulis merumuskan kebutuhan fungsional dari deskripsi tugas dan kebutuhan keamanan dari batasan tugas serta kategori CWE yang relevan. Keduanya ditetapkan sebelum kode dinilai. Instruksi awal dapat disertakan sebagai konteks.
+Masukan utama sistem adalah satu proyek aplikasi backend hasil LLM. Proyek mencakup kode sumber, daftar dependensi, konfigurasi untuk menjalankan layanan, dan spesifikasi OpenAPI. Sistem menyediakan lingkungan eksekusi, pengujian internal, serta kebijakan keamanan yang berlaku untuk skenario tersebut.
 
-Masalah muncul ketika hasil pemeriksaan memberi petunjuk berbeda. Peringatan alat dapat tetap muncul meskipun kode lulus uji pada beberapa masukan. Uji yang lulus hanya menunjukkan perilaku kode pada kondisi yang diuji. Sistem perlu memeriksa apakah pengujian tersebut mencakup kondisi yang memicu peringatan.
+Spesifikasi OpenAPI menjelaskan operasi, masukan, dan respons layanan. Kebijakan keamanan melengkapi spesifikasi dengan batasan seperti hak akses pengguna. Keduanya menjadi dasar penilaian sehingga pengguna cukup menyerahkan proyek beserta spesifikasi API tanpa menyusun dokumen kebutuhan terpisah.
 
-Perubahan kode juga dapat mengubah perilaku yang sebelumnya sudah benar. Karena itu, keputusan penerimaan harus mengacu pada hasil pemeriksaan versi terbaru. Lampiran E memberikan contoh hubungan antara kebutuhan, uji, dan keputusan.
+Perubahan pada satu bagian aplikasi dapat memengaruhi beberapa operasi API. Karena itu, arbiter perlu memastikan seluruh hasil pemeriksaan berasal dari versi aplikasi yang sama. Lampiran E memuat contoh keputusan.
 
 == Analisis Alternatif Solusi
 
@@ -16,16 +16,20 @@ Penelitian ini memilih alternatif ketiga untuk menguji cara mengambil keputusan 
 
 == Deskripsi Umum Solusi
 
-Sistem mencatat versi kode dan kebutuhan yang akan diperiksa. Semgrep dan Bandit memindai kode asli. Agen penilai menelaah peringatan, sedangkan agen pengujian mengusulkan variasi masukan berdasarkan pola uji yang telah divalidasi. Kebutuhan tugas menentukan hasil yang diharapkan.
+Sistem menggunakan tiga agen dengan dua persona. Agen penilai dan agen penguji menggunakan persona penguji, sedangkan agen perbaikan menggunakan persona pengembang.
 
-Pelaksana uji menjalankan kode di lingkungan terisolasi. Sistem kemudian memeriksa kelengkapan hasil serta kecocokannya dengan versi kode, kebutuhan, dan konfigurasi alat. Penilaian agen menjadi salah satu pertimbangan arbiter. Untuk menutup temuan yang menghalangi penerimaan, arbiter memerlukan bukti pemeriksaan yang mendukung penilaian tersebut.
+Pengendali mencatat versi proyek, spesifikasi API, konfigurasi, dan kebijakan. Agen penilai menelaah temuan Semgrep dan Bandit dalam konteks kode sumber. Agen penguji memilih variasi masukan dari pola uji internal yang telah divalidasi.
 
-Arbiter menerima kode (_pass_) jika seluruh pemeriksaan wajib selesai, kebutuhan terpenuhi dalam cakupan uji, dan semua temuan yang menghalangi penerimaan telah diselesaikan. Jika masalah dapat diperbaiki dan kesempatan masih tersedia, arbiter meminta perbaikan (_revise_). Agen perbaikan mengubah kode, lalu sistem mengulang seluruh pemeriksaan wajib.
+Pelaksana uji menjalankan aplikasi dalam lingkungan Docker yang terisolasi dan memeriksa respons API. Pengendali mencocokkan hasil dengan versi aplikasi dan daftar pemeriksaan wajib. Arbiter memeriksa apakah usulan pengujian mencakup operasi API dan kondisi yang dinilai. Arbiter hanya mengesampingkan temuan alat jika hasil pemeriksaan mendukung penilaian agen.
 
-Jika hasil wajib hilang atau bertentangan, sistem mengulang pemeriksaan terkait satu kali. Arbiter menahan kode untuk ditinjau manusia (_block_) jika bukti tetap tidak memadai atau masalah masih ada setelah dua kali perbaikan. Sistem mengeluarkan versi akhir kode, keputusan, dan laporan pemeriksaan. Lampiran C dan D menggambarkan alur serta interaksi antarkomponen.
+Jika hasil wajib belum tersedia atau bukti saling bertentangan, pengendali mengulangi pemeriksaan terkait satu kali. Untuk menelusuri pertentangan bukti, agen penilai meninjau kembali dasar temuannya dan agen penguji memilih kasus uji yang sesuai. Arbiter menahan aplikasi (_block_) jika bukti tetap tidak lengkap atau saling bertentangan.
+
+Arbiter menerima aplikasi (_pass_) jika seluruh pemeriksaan wajib selesai, fungsi dan kebijakan keamanan terpenuhi dalam cakupan uji, serta semua temuan yang menghalangi penerimaan telah diselesaikan. Jika masalah dapat diperbaiki dan kesempatan masih tersedia, arbiter meminta perbaikan (_revise_). Agen perbaikan kemudian mengubah kode berdasarkan temuan yang telah dikonfirmasi.
+
+Sistem membangun ulang aplikasi dan mengulangi pemeriksaan di lingkungan yang bersih. Jika masalah belum teratasi setelah dua perbaikan, arbiter menahan aplikasi. Sistem menyimpan versi akhir aplikasi, keputusan, dan laporan pemeriksaan. Lampiran C dan D memperlihatkan alur dan interaksi antarkomponen.
 
 == Alur Pengembangan dan Kakas
 
 Penulis akan membangun program pengendali dengan Python. Tahap pertama mencakup integrasi pemindai, pelaksana uji, dan pencatatan hasil. Tahap berikutnya mencakup integrasi agen dan arbiter. Aturan keputusan disimpan dalam berkas YAML agar setiap perubahan aturan dapat ditelusuri.
 
-Pada pengujian pengaruh komentar, penyaring komentar (_sanitizer_) hanya mengubah salinan yang dibaca agen penilai. Pemindai dan pelaksana uji tetap menggunakan kode asli. Penulis akan membandingkan keputusan pada tugas yang sama dengan dan tanpa penyaring.
+Penyaring komentar (_sanitizer_) hanya mengubah salinan kode yang dibaca agen penilai. Pemindai dan pelaksana uji menggunakan proyek asli. Pengaruh penyaringan diukur pada pasangan aplikasi yang hanya berbeda pada komentar.

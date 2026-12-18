@@ -1,4 +1,4 @@
-#let judul = "Perancangan dan Implementasi Multi-Agent Security Gate dengan Evidence-Based Arbiter untuk Verifikasi Keamanan Kode Hasil Large Language Model"
+#let judul = "Perancangan dan Implementasi Multi-Agent Security Gate dengan Evidence-Based Arbiter untuk Verifikasi Keamanan Aplikasi Backend Hasil Large Language Model"
 #set document(title: judul, author: "Muhammad Adha Ridwan")
 #set page(paper: "a4", margin: (left: 4cm, right: 3cm, top: 3cm, bottom: 4cm))
 #set text(font: "Times New Roman", size: 12pt, lang: "id")
@@ -93,7 +93,8 @@
 #pagebreak()
 #front("DAFTAR SINGKATAN")
 #table(columns: (20%, 65%, 15%), stroke: none, inset: 5pt,
-  [CWE], [Common Weakness Enumeration], [I.4],
+  [AI], [Artificial Intelligence], [I.1],
+  [API], [Application Programming Interface], [I.1],
   [LLM], [Large Language Model], [I.1],
   [OWASP], [Open Worldwide Application Security Project], [II.2],
   [SAST], [Static Application Security Testing], [I.1],

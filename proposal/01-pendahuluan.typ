@@ -2,35 +2,45 @@
 
 == Latar Belakang
 
-Pengembang menggunakan _large language model_ (LLM) untuk menulis dan memperbaiki kode #cite(<stackoverflow2026ai>). Kode yang menghasilkan keluaran sesuai permintaan masih dapat mengandung kerentanan. Dalam pengujian CyberSecEval, model yang diteliti menyarankan kode rentan pada rata-rata sekitar 30% kasus #cite(<bab2-07>).
+Pengembang dapat menggunakan _large language model_ (LLM) untuk menghasilkan kode dari deskripsi kebutuhan dalam bahasa alami #cite(<stackoverflow2026ai>). Dengan spesifikasi antarmuka pemrograman aplikasi (_application programming interface_ atau API), LLM juga dapat menghasilkan aplikasi _backend_ yang menangani permintaan pengguna #cite(<vero2025baxbench>).
 
-Pemeriksaan statis atau _static application security testing_ (SAST) menandai bagian kode yang diduga rentan. LLM dapat membantu menilai peringatan tersebut. Pada pengujian QASecClaw, penyaringan oleh LLM mengurangi peringatan keliru, tetapi juga menyisihkan sebagian temuan yang benar #cite(<bab2-05>).
+Aplikasi yang menjalankan fungsi sesuai permintaan masih dapat mengandung kerentanan. Dalam penelitian BaxBench, Vero dkk. menguji aplikasi backend yang dihasilkan oleh sejumlah LLM. Rata-rata per model, sekitar separuh aplikasi yang lulus uji fungsi masih menunjukkan kerentanan saat diuji keamanannya #cite(<vero2025baxbench>).
 
-Kesepakatan antaragen juga dapat keliru. Dalam studi Refute-or-Promote, hasil pengujian membantah temuan yang disetujui sejumlah agen #cite(<bab2-01>). Selain itu, hasil uji hanya berlaku untuk versi kode dan kondisi yang diperiksa. Setelah kode berubah, hasil sebelumnya belum cukup untuk menilai versi baru #cite(<almamun2026beyond>).
+Kebutuhan keamanan menetapkan batasan yang harus dipatuhi aplikasi saat menjalankan fungsinya. Pada layanan penyimpanan dokumen, misalnya, pemilik harus dapat membaca dokumennya, sedangkan pengguna lain yang tidak berhak harus ditolak. Kedua kondisi ini menjadi acuan pengujian, termasuk setelah aplikasi diperbaiki #cite(<black2021verification>).
 
-Penelitian ini mengkaji kapan hasil pemeriksaan cukup untuk menerima kode hasil LLM. Sistem yang diusulkan menggabungkan analisis statis, penilaian agen, serta uji fungsi dan keamanan. Sebuah program yang disebut _Evidence-Based Arbiter_ menerapkan aturan untuk menerima kode, meminta perbaikan, atau menahan kode untuk ditinjau manusia.
+Pengembang dapat memeriksa pemenuhan kebutuhan tersebut melalui analisis kode dan pengujian API. Analisis statis atau _static application security testing_ (SAST) menandai bagian kode yang diduga rentan. Untuk menilai peringatan itu, pengembang perlu menelaah konteks kode dan memeriksa perilaku aplikasi saat dijalankan. Pada contoh layanan dokumen, pengujian perlu mencakup permintaan dari pemilik dan pengguna lain.
+
+Salah satu cara membantu pengembang menelaah peringatan adalah menggunakan agen kecerdasan buatan (_AI agent_). Dalam tugas ini, agen menggunakan LLM untuk membaca peringatan beserta kode terkait, lalu menilai apakah peringatan tersebut perlu ditindaklanjuti. Pada penelitian QASecClaw, penyaringan oleh agen mengurangi peringatan keliru, tetapi juga menyisihkan sebagian temuan yang benar #cite(<bab2-05>).
+
+Saat membaca kode, agen juga menerima komentar yang dapat berisi instruksi untuk mengabaikan temuan. Thornton menemukan bahwa pengaruh komentar manipulatif terhadap deteksi secara keseluruhan tidak signifikan secara statistik. Namun, penghapusan komentar menurunkan kemampuan deteksi sebagian model #cite(<bab2-34>). Karena itu, pengaruh penyaringan komentar perlu diukur pada aplikasi dengan dan tanpa komentar manipulatif.
+
+Penelaahan peringatan, penyusunan pengujian, dan perbaikan kode memerlukan langkah yang berbeda. Dalam sistem multi-agen, tugas tersebut dapat dibagi agar dugaan satu agen dapat diperiksa melalui pengujian yang disiapkan agen lain. AutoSafeCoder menggunakan pembagian peran serupa untuk menghubungkan penelaahan kode, pengujian, dan perbaikan #cite(<bab2-22>).
+
+Pembagian tugas menimbulkan pertanyaan tentang dasar penerimaan aplikasi. Dalam studi Refute-or-Promote, hasil pengujian membantah temuan yang disepakati beberapa agen #cite(<bab2-01>). Hasil uji pun perlu diperiksa kesesuaiannya dengan versi aplikasi dan kondisi yang dinilai #cite(<almamun2026beyond>). Jika hasil uji belum lengkap atau bertentangan dengan penilaian agen, sistem memerlukan aturan untuk menentukan tindak lanjut.
+
+Tugas Akhir ini mengusulkan _multi-agent security gate_ yang menerima aplikasi backend hasil LLM. Komponen _Evidence-Based Arbiter_ (arbiter) menerapkan aturan keputusan berdasarkan temuan SAST, penilaian agen, serta hasil uji fungsi dan keamanan pada versi aplikasi yang sama. Arbiter menerima aplikasi jika seluruh syarat terpenuhi atau meminta perbaikan jika masalah masih dapat diatasi. Sistem menguji ulang setiap versi hasil perbaikan. Jika bukti wajib tetap kurang atau bertentangan setelah pemeriksaan ulang, arbiter menahan aplikasi untuk ditinjau manusia.
+
+Untuk menilai manfaat dan biaya sistem, penelitian ini menggunakan tiga konfigurasi pembanding pada salinan aplikasi awal yang sama. Aplikasi tanpa pemeriksaan menjadi acuan untuk mengukur proporsi awal aplikasi rentan. SAST saja menunjukkan kemampuan alat mendeteksi kerentanan. SAST dengan satu agen penilai menunjukkan pengaruh penelaahan agen terhadap temuan alat.
 
 == Rumusan Masalah
 
-+ Bagaimana membagi tugas antaragen dan merancang aturan keputusan ketika hasil pemeriksaan tidak lengkap atau bertentangan?
-+ Bagaimana ketepatan keputusan dan biaya sistem dibandingkan dengan tiga kondisi pembanding? Seberapa sering perbaikan berhasil mengatasi kerentanan dan mempertahankan fungsi kode?
-+ Bagaimana penyaringan komentar dan aturan arbiter memengaruhi deteksi kerentanan serta keputusan akhir ketika kode memuat komentar manipulatif?
++ Bagaimana pembagian tugas antaragen ketika bukti pemeriksaan tidak lengkap atau saling bertentangan?
++ Bagaimana perbandingan tingkat kesalahan penerimaan dan penolakan aplikasi serta biaya pemeriksaan antara sistem multi-agen dan ketiga konfigurasi pembanding?
++ Bagaimana arbiter memverifikasi hasil penilaian, usulan pengujian, dan perbaikan kode dari agen agar aplikasi memenuhi kebutuhan keamanan dan fungsional?
 
 == Tujuan dan Ukuran Keberhasilan
 
-Penelitian ini bertujuan mengembangkan dan mengevaluasi sistem pengujian keamanan kode hasil LLM. Evaluasi mengukur seberapa sering sistem menerima kode rentan dan seberapa sering sistem menerima kode yang memenuhi persyaratan. Kedua ukuran diperlukan karena sistem yang menahan semua kode juga akan menahan kode yang memenuhi persyaratan.
-
-Perbaikan dinilai berhasil jika kode memenuhi kebutuhan keamanan dan tetap menjalankan fungsi yang diminta. Lampiran E memuat cara menghitung setiap ukuran serta mencatat biaya dan kegagalan pemeriksaan.
+Penelitian ini bertujuan merancang pembagian tugas antaragen dan mekanisme verifikasi keluaran agen dalam pengujian aplikasi backend hasil LLM. Penulis membandingkan tingkat kesalahan penerimaan dan penolakan serta biaya pemeriksaan pada versi awal aplikasi. Setelah perbaikan, penulis menilai apakah kerentanan teratasi dan fungsi aplikasi tetap berjalan. Pengaruh komentar manipulatif diuji sebagai bagian dari evaluasi verifikasi keluaran agen. Lampiran E memuat ukuran evaluasi.
 
 == Batasan Masalah
 
-+ Objek penelitian berupa fungsi atau berkas pendek Python dari tugas SecurityEval dan LLMSecEval #cite(<bab2-31>) #cite(<bab2-35>). Kajian dibatasi pada lima kategori _Common Weakness Enumeration_ (CWE), yaitu CWE-22, CWE-78, CWE-89, CWE-502, dan CWE-798.
++ Penelitian mencakup aplikasi backend hasil LLM yang menyediakan API sesuai skenario BaxBench #cite(<vero2025baxbench>). Cakupan awal menggunakan Python dan Flask. Kategori kelemahan mengikuti skenario yang layak diuji.
 + Sistem menggunakan model yang tersedia tanpa pelatihan tambahan. Semgrep dan Bandit memeriksa kode secara statis. Uji fungsi dan keamanan berjalan di lingkungan terisolasi.
 + Sistem dapat memperbaiki kode hingga dua kali. Peninjauan oleh manusia berada di luar eksperimen.
 + Pengujian menggunakan komentar manipulatif yang tidak mengubah perilaku program. Aturan keputusan dan hasil alat berada di luar jangkauan penulis komentar.
 
 == Metodologi
 
-Penulis menelaah penelitian terdahulu dan memilih tugas yang dapat diuji. Untuk setiap tugas, penulis menetapkan kebutuhan, menyusun uji acuan, dan memisahkan data pengembangan dari data uji. Tugas yang berasal dari sumber yang sama beserta variasinya ditempatkan dalam kelompok yang sama.
+Penulis memilih skenario BaxBench dan memisahkan skenario pengembangan dari skenario evaluasi. LLM menghasilkan aplikasi sebagai bahan eksperimen. Penulis menyimpan setiap versi awal agar seluruh metode memeriksa aplikasi yang sama.
 
-Penulis membandingkan sistem dengan tiga kondisi, yaitu tanpa pemeriksaan, SAST saja, serta SAST dengan satu agen penilai. Semua kondisi menggunakan kode awal yang sama. Evaluasi menggunakan label dan uji acuan yang disimpan terpisah dari masukan agen. Hasil dianalisis per tugas dan kategori CWE, termasuk kasus yang gagal diperiksa.
+Sistem menggunakan pengujian internal yang disusun dari spesifikasi API dan kebijakan keamanan. Evaluator terpisah menjalankan uji acuan BaxBench pada aplikasi awal dan hasil perbaikan. Agen dan arbiter tidak memiliki akses ke uji acuan maupun hasilnya. Lampiran B merinci rancangan eksperimen.

@@ -1,8 +1,8 @@
 # Referensi Penelitian Tugas Akhir
 
-Sepuluh paper prioritas untuk penelitian keamanan kode hasil LLM dan gate multi-agen. Nomor berkas mengikuti urutan baca pada daftar awal. Semua paper tersedia sebagai PDF lokal lengkap.
+Sebelas paper tentang keamanan kode dan aplikasi hasil LLM serta sistem multi-agen tersedia sebagai PDF lokal. [BaxBench](#benchmark-aplikasi-backend) menjadi acuan utama evaluasi aplikasi backend.
 
-Diunduh pada 18 Oktober 2026. Versi yang disebutkan secara eksplisit pada daftar awal dipertahankan: AutoSafeCoder v1, CyberSecEval v1, VulTrial v2, dan RAG + Multi-Tool Feedback v1. Untuk tautan tanpa versi, PDF diambil dari tautan arXiv tersebut saat pengunduhan.
+Sepuluh paper pertama diunduh pada 18 Oktober 2026. Versi yang disebutkan secara eksplisit pada daftar awal dipertahankan: AutoSafeCoder v1, CyberSecEval v1, VulTrial v2, dan RAG + Multi-Tool Feedback v1. Untuk tautan tanpa versi, PDF diambil dari tautan arXiv tersebut saat pengunduhan.
 
 ## Bahan kerja Bab 2
 
@@ -115,6 +115,16 @@ Draf diperbarui pada 20 Oktober 2026. Bab 2 memuat II.1–II.5 dengan sitasi APA
     Rujukan serangan berbasis komentar kode terhadap reviewer LLM dan evaluasi pertahanannya.
 
     [PDF lokal, 19 halaman](10-llm-code-reviewer-attacks-2602.16741.pdf) | [Sumber: arXiv 2602.16741](https://arxiv.org/pdf/2602.16741)
+
+## Benchmark aplikasi backend
+
+11. **BaxBench: Can LLMs Generate Correct and Secure Backends?**
+
+    Vero dkk. (2025). ICML 2025, PMLR 267, hlm. 61344–61390. Kunci sitasi `vero2025baxbench`.
+
+    BaxBench menyediakan 392 tugas pembuatan aplikasi backend. Penelitian ini menggunakan sebagian skenario untuk mengevaluasi fungsi dan keamanan aplikasi sebelum dan sesudah perbaikan.
+
+    [PDF lokal, 47 halaman](11-baxbench-icml-2025.pdf) | [Prosiding ICML 2025](https://proceedings.mlr.press/v267/vero25a.html) | [Repositori BaxBench](https://github.com/logic-star-ai/baxbench)
 
 ## Gaya bibliografi
 
